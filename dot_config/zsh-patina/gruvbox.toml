@@ -1,0 +1,277 @@
+# Gruvbox Dark Hard
+
+# Comments
+
+"comment" = "#928374"
+"comment.line.number-sign.shell" = "#928374"
+
+# Strings
+
+"string" = "#b8bb26"
+"string.quoted.single.shell" = "#b8bb26"
+"string.quoted.single.ansi-c.shell" = "#b8bb26"
+"string.quoted.double.shell" = "#b8bb26"
+"string.quoted.double.locale.shell" = "#b8bb26"
+"string.unquoted.shell" = "#b8bb26"
+"string.unquoted.heredoc.shell" = "#b8bb26"
+
+# String delimiters / quotes
+"punctuation.definition.string" = "#98971a"
+"punctuation.definition.string.begin.shell" = "#98971a"
+"punctuation.definition.string.end.shell" = "#98971a"
+
+# Escapes
+"constant.character.escape" = "#fabd2f"
+"constant.character.escape.shell" = "#fabd2f"
+"constant.character.escape.backtick.shell" = "#fabd2f"
+
+# Numbers
+
+"constant.numeric" = "#d3869b"
+"constant.numeric.integer.shell" = "#d3869b"
+"constant.numeric.integer.decimal.shell" = "#d3869b"
+"constant.numeric.integer.decimal.base.shell" = "#d3869b"
+"constant.numeric.integer.decimal.file-descriptor.shell" = "#d3869b"
+"constant.numeric.integer.decimal.job.shell" = "#d3869b"
+"constant.numeric.integer.generic-base.shell" = "#d3869b"
+"constant.numeric.integer.hexadecimal.shell" = "#d3869b"
+"constant.numeric.integer.octal.shell" = "#d3869b"
+
+"punctuation.definition.numeric.base.shell" = "#b16286"
+"punctuation.definition.numeric.hexadecimal.shell" = "#b16286"
+"punctuation.definition.numeric.octal.shell" = "#b16286"
+
+# Commands / functions
+
+"entity.name.function" = "#8ec07c"
+"entity.name.function.shell" = "#8ec07c"
+"entity.name.function.alias.shell" = "#83a598"
+"entity.name.function.coproc.shell" = "#8ec07c"
+
+"variable.function" = "#8ec07c"
+"variable.function.shell" = "#8ec07c"
+
+"meta.function" = "#8ec07c"
+"meta.function-call" = "#8ec07c"
+"meta.function-call.shell" = "#8ec07c"
+"meta.function-call.arguments.shell" = "#ebdbb2"
+"meta.function.coproc.shell" = "#8ec07c"
+
+# Builtins / precommands
+
+"keyword.builtin" = "#83a598"
+"keyword.builtin.builtin.shell" = "#83a598"
+"keyword.builtin.command.shell" = "#83a598"
+"keyword.builtin.dash.shell" = "#83a598"
+"keyword.builtin.exec.shell" = "#83a598"
+"keyword.builtin.noglob.shell" = "#83a598"
+
+"precommand.builtin.builtin.shell" = "#83a598"
+"precommand.builtin.command.shell" = "#83a598"
+"precommand.builtin.dash.shell" = "#83a598"
+"precommand.builtin.exec.shell" = "#83a598"
+"precommand.builtin.noglob.shell" = "#83a598"
+
+"keyword.other.coproc.shell" = "#83a598"
+
+# Control flow
+
+"keyword.control" = "#fabd2f"
+
+"keyword.control.if.begin.shell" = "#fabd2f"
+"keyword.control.if.then.shell" = "#fabd2f"
+"keyword.control.if.elif.shell" = "#fabd2f"
+"keyword.control.if.else.shell" = "#fabd2f"
+"keyword.control.if.end.shell" = "#fabd2f"
+
+"keyword.control.for.shell" = "#fabd2f"
+"keyword.control.foreach.shell" = "#fabd2f"
+"keyword.control.in.shell" = "#fabd2f"
+
+"keyword.control.while.shell" = "#fabd2f"
+"keyword.control.until.shell" = "#fabd2f"
+"keyword.control.repeat.shell" = "#fabd2f"
+
+"keyword.control.do.shell" = "#fabd2f"
+"keyword.control.done.shell" = "#fabd2f"
+
+"keyword.control.case.begin.shell" = "#fabd2f"
+"keyword.control.case.end.shell" = "#fabd2f"
+"keyword.control.case.in.shell" = "#fabd2f"
+"keyword.control.case.item.shell" = "#fabd2f"
+
+"keyword.control.select.shell" = "#fabd2f"
+
+"keyword.control.flow.break.shell" = "#fe8019"
+"keyword.control.flow.continue.shell" = "#fe8019"
+"keyword.control.flow.nocorrect.shell" = "#fe8019"
+"keyword.control.flow.time.shell" = "#fe8019"
+
+# Operators
+
+"keyword.operator" = "#fe8019"
+
+"keyword.operator.arithmetic.shell" = "#fe8019"
+"keyword.operator.assignment.shell" = "#fe8019"
+"keyword.operator.assignment.option.shell" = "#fe8019"
+
+"keyword.operator.bitwise.shell" = "#fe8019"
+
+"keyword.operator.logical.shell" = "#fe8019"
+"keyword.operator.logical.and.shell" = "#fe8019"
+"keyword.operator.logical.or.shell" = "#fe8019"
+"keyword.operator.logical.not.shell" = "#fb4934"
+"keyword.operator.logical.continue.shell" = "#fe8019"
+"keyword.operator.logical.job.shell" = "#fe8019"
+
+"keyword.operator.pipe.shell" = "#fe8019"
+"keyword.operator.expansion.shell" = "#fe8019"
+"keyword.operator.substitution.shell" = "#fe8019"
+"keyword.operator.indirection.shell" = "#fe8019"
+"keyword.operator.ternary.shell" = "#fe8019"
+"keyword.operator.word.shell" = "#fe8019"
+"keyword.operator.end-of-options.shell" = "#fe8019"
+
+"keyword.operator.herestring.shell" = "#fe8019"
+"keyword.operator.substring.begin.shell" = "#fe8019"
+"keyword.operator.substring.end.shell" = "#fe8019"
+"keyword.operator.regexp.quantifier.shell" = "#fe8019"
+
+# Variables
+
+"variable" = "#83a598"
+"variable.language" = "#d3869b"
+"variable.language.shell" = "#d3869b"
+"variable.language.array.shell" = "#d3869b"
+"variable.language.job.shell" = "#d3869b"
+"variable.language.tilde.shell" = "#d3869b"
+
+"variable.other" = "#83a598"
+"variable.other.readwrite.shell" = "#83a598"
+"variable.other.readwrite.assignment.shell" = "#83a598"
+
+"variable.parameter" = "#8ec07c"
+"variable.parameter.option.shell" = "#8ec07c"
+"variable.parameter.switch.shell" = "#8ec07c"
+
+"punctuation.definition.variable" = "#689d6a"
+"punctuation.definition.variable.shell" = "#689d6a"
+"punctuation.definition.variable.job.shell" = "#689d6a"
+
+# Parameter / command / brace expansion
+
+"meta.group.expansion.parameter" = "#83a598"
+"meta.group.expansion.parameter.begin.shell" = "#689d6a"
+"meta.group.expansion.parameter.end.shell" = "#689d6a"
+
+"meta.group.expansion.command.backticks.shell" = "#8ec07c"
+"meta.group.expansion.command.parens.shell" = "#8ec07c"
+
+"meta.group.expansion.brace" = "#fabd2f"
+"meta.group.expansion.brace.begin.shell" = "#d79921"
+"meta.group.expansion.brace.end.shell" = "#d79921"
+
+"meta.group.expansion.tilde" = "#d3869b"
+"meta.group.expansion.history" = "#d3869b"
+"meta.group.expansion.job" = "#d3869b"
+"meta.group.expansion.arithmetic" = "#d3869b"
+"meta.group.expansion.arithmetic.shell" = "#d3869b"
+
+# Arithmetic / grouping
+
+"meta.group.arithmetic.shell" = "#d3869b"
+"punctuation.section.arithmetic.begin.shell" = "#b16286"
+"punctuation.section.arithmetic.end.shell" = "#b16286"
+
+"meta.group.parens.shell" = "#8ec07c"
+"punctuation.section.parens.begin.shell" = "#689d6a"
+"punctuation.section.parens.end.shell" = "#689d6a"
+
+"punctuation.section.group.begin.shell" = "#689d6a"
+"punctuation.section.group.end.shell" = "#689d6a"
+
+"punctuation.section.brackets.begin.shell" = "#689d6a"
+"punctuation.section.brackets.end.shell" = "#689d6a"
+
+# Braces
+
+"punctuation.section.braces.begin.shell" = "#d79921"
+"punctuation.section.braces.end.shell" = "#d79921"
+"punctuation.definition.compound.braces.begin.shell" = "#d79921"
+"punctuation.definition.compound.braces.end.shell" = "#d79921"
+
+# Redirections / heredocs
+
+"keyword.operator.assignment.redirection.shell" = "#fe8019"
+"keyword.operator.assignment.redirection.process.shell" = "#fe8019"
+
+"keyword.control.heredoc-token.shell" = "#fabd2f"
+"punctuation.separator.continuation.line.shell" = "#928374"
+
+# Separators / punctuation
+
+"punctuation.separator.shell" = "#7c6f64"
+
+"punctuation.terminator.case.shell" = "#7c6f64"
+"punctuation.terminator.file-descriptor.shell" = "#7c6f64"
+
+"punctuation.separator.character-class.begin.shell" = "#689d6a"
+"punctuation.separator.character-class.end.shell" = "#689d6a"
+
+"punctuation.separator.collate.begin.shell" = "#689d6a"
+"punctuation.separator.collate.end.shell" = "#689d6a"
+
+"punctuation.separator.equivalence-class.begin.shell" = "#689d6a"
+"punctuation.separator.equivalence-class.end.shell" = "#689d6a"
+
+# Regex
+
+"meta.regexp.shell" = "#8ec07c"
+
+"keyword.control.regexp.set.begin.shell" = "#d79921"
+"keyword.control.regexp.set.end.shell" = "#d79921"
+
+# Invalid syntax
+
+"invalid.illegal" = "#fb4934"
+
+"invalid.illegal.extraneous-spaces-after-line-continuation.shell" = "#fb4934"
+"invalid.illegal.no-spaces-allowed-after-heredoc-token.shell" = "#fb4934"
+"invalid.illegal.not-a-hex-character.shell" = "#fb4934"
+"invalid.illegal.not-an-octal-character.shell" = "#fb4934"
+
+# Dynamic highlighting
+
+"dynamic.callable" = "#8ec07c"
+
+"dynamic.callable.missing" = "#fb4934"
+
+"dynamic.callable.alias" = "#83a598"
+"dynamic.callable.builtin" = "#83a598"
+"dynamic.callable.command" = "#8ec07c"
+"dynamic.callable.function" = "#8ec07c"
+
+"dynamic.path" = { underline = true }
+
+"dynamic.path.file.complete" = { underline = true }
+"dynamic.path.file.partial" = { underline = true }
+"dynamic.path.directory.complete" = { underline = true }
+"dynamic.path.directory.partial" = { underline = true }
+
+# Storage / function declarations
+
+"storage" = "#fabd2f"
+"storage.modifier.shell" = "#fabd2f"
+"storage.type.function.shell" = "#fabd2f"
+
+# Shell source
+
+"source.shell.bash" = "#83a598"
+
+# Default / subtle syntax
+
+"meta.post-cmd.shell" = "#7c6f64"
+"meta.group.for.shell" = "#fabd2f"
+"meta.group.foreach.shell" = "#fabd2f"
+"meta.group.select.shell" = "#fabd2f"
+

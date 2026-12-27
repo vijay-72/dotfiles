@@ -1,0 +1,3 @@
+" Keep Vim's normal defaults, but store viminfo outside $HOME
+source $VIMRUNTIME/defaults.vim
+set viminfofile=~/.local/state/vim/viminfo

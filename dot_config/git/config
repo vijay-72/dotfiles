@@ -19,10 +19,10 @@
 	pruneTags = true
 
 [core]
-	pager = mise exec -- delta
+	pager = delta
 
 [interactive]
-	diffFilter = mise exec -- delta --color-only
+	diffFilter = delta --color-only
 
 [merge]
 	conflictStyle = zdiff3
@@ -58,3 +58,6 @@
 	blame-palette = "#000000" "#1d2021" "#282828" "#3c3836"
 	merge-conflict-begin-symbol = ⌃
 	merge-conflict-end-symbol = ⌄
+
+[include]
+	path = ~/.config/local/gitconfig

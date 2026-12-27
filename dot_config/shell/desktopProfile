@@ -1,0 +1,9 @@
+#!/bin/sh
+# Linux with a screen only
+
+export TERMINAL="kitty"
+export TERMINAL_PROG="kitty"
+export BROWSER="firefox"
+export WINEPREFIX="$XDG_DATA_HOME/wineprefixes/default"
+export RENPY_PATH_TO_SAVES="$XDG_DATA_HOME/renpy"
+export PATH="$PATH:$XDG_DATA_HOME/JetBrains/Toolbox/scripts"

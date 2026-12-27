@@ -42,4 +42,4 @@ git:
   branchLogCmd: "git log --graph --color=always --oneline --decorate {{branchName}} --"
   pagers:
     - colorArg: always
-      pager: mise exec -- delta --paging=never --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+      pager: delta --paging=never --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"

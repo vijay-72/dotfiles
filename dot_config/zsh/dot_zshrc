@@ -36,11 +36,6 @@ fi
 # Create plugin directory if it doesn't exist
 [[ -d $ZDOTDIR/plugins ]] || mkdir -p $ZDOTDIR/plugins
 
-if [[ ! -e $ZDOTDIR/plugins/zsh-syntax-highlighting ]]; then
-  git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git $ZDOTDIR/plugins/zsh-syntax-highlighting
-  zcompile-many $ZDOTDIR/plugins/zsh-syntax-highlighting/{zsh-syntax-highlighting.zsh,highlighters/*/*.zsh}
-fi
-
 if [[ ! -e $ZDOTDIR/plugins/zsh-autosuggestions ]]; then
   git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions.git $ZDOTDIR/plugins/zsh-autosuggestions
   zcompile-many $ZDOTDIR/plugins/zsh-autosuggestions/{zsh-autosuggestions.zsh,src/**/*.zsh}
@@ -48,7 +43,7 @@ fi
 
 if [[ ! -e $ZDOTDIR/plugins/powerlevel10k ]]; then
   git clone --depth=1 https://github.com/romkatv/powerlevel10k.git $ZDOTDIR/plugins/powerlevel10k
-  make -C $ZDOTDIR/plugins/powerlevel10k pkg
+  (( $+commands[make] )) && make -C $ZDOTDIR/plugins/powerlevel10k pkg
 fi
 
 if [[ ! -e $ZDOTDIR/plugins/zsh-completions ]]; then
@@ -82,7 +77,10 @@ setopt SHARE_HISTORY          # Share history between different instances
 #------------------------------------------------------------------------------
 # COMPLETION CONFIGURATION (BEFORE COMPINIT)
 #------------------------------------------------------------------------------
-export LS_COLORS="$(vivid generate gruvbox-dark-hard)"
+typeset -U path fpath
+# Keep above anything that uses a tool from mise
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+(( $+commands[vivid] )) && export LS_COLORS="$(vivid generate gruvbox-dark-hard)"
 # Add completion paths from zsh-completions
 fpath=($ZDOTDIR/plugins/zsh-completions/src $fpath)
 
@@ -209,8 +207,13 @@ ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 # Initialize tools
 command -v zoxide >/dev/null && eval "$(zoxide init --cmd cd zsh)"
 command -v fzf >/dev/null && source <(fzf --zsh)
-[[ -x "$HOME/.local/bin/mise" ]] && eval "$($HOME/.local/bin/mise activate zsh)"
-eval "$(atuin init zsh --disable-up-arrow)"
+
+# Enabling carapace for every command breaks fzf-tab (Aloxaf/fzf-tab#601)
+if command -v carapace >/dev/null; then
+  _carapace_lazy() { source <(carapace "$service" zsh) }
+  compdef _carapace_lazy pnpm claude lazygit lnav aws
+fi
+(( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
 
 # Atuin treats a leading space as "private history" by convention. Strip leading
 # whitespace before recording so accidental space-prefixed commands are saved.
@@ -231,9 +234,6 @@ fi
 [[ -f "$plugin_dir/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
   source "$plugin_dir/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
-[[ -f "$plugin_dir/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
-  source "$plugin_dir/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-
 [[ -f "$plugin_dir/powerlevel10k/powerlevel10k.zsh-theme" ]] && \
   source "$plugin_dir/powerlevel10k/powerlevel10k.zsh-theme"
 
@@ -250,6 +250,11 @@ fi
 
 # Cleanup
 unfunction zcompile-many
+
+[[ -r ~/.config/local/init.zsh ]] && source ~/.config/local/init.zsh
+
+# Syntax highlighting. Keep this last.
+command -v zsh-patina >/dev/null && eval "$(zsh-patina activate)"
 
 
 if [[ "$PROFILE_STARTUP" == true ]]; then

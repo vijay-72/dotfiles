@@ -1,0 +1,2 @@
+# Login shells load this from .zprofile. This covers plain `zsh` and `ssh host cmd`.
+[[ -o login || -n $ZDOTDIR ]] || . "$HOME/.config/shell/envProfile"

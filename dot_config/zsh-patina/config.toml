@@ -1,0 +1,3 @@
+[highlighting]
+# from https://github.com/ocodo/zsh-patina-gruvbox
+theme = "file:~/.config/zsh-patina/gruvbox.toml"
