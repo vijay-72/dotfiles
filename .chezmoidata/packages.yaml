@@ -1,30 +1,35 @@
 packages:
-  darwin:
-    brews:
-      - zoxide
-      - fzf
-      - atuin
-      - eza
-      - fd
-      - mise
-      - neovim
-      - git
-      - sesh
-      - bat
-      - vivid
-      - usage
+  # mise installs the rest
+  dnf: [zsh, git, tmux, curl, tar, gzip, unzip, xz, findutils]
+  apt: [zsh, git, tmux, curl, tar, gzip, unzip, xz-utils]
+  brew: [tmux, eza]
+  brew_cask: [kitty, font-jetbrains-mono-nerd-font]
 
-  linux:
-    paru:
-      - zoxide
-      - fzf
-      - atuin
-      - eza
-      - fd
-      - mise
-      - neovim
-      - git
-      - sesh
-      - bat
-      - vivid
-      - usage
+  # Arch installs these from pacman instead of mise/conf.d/cli.toml
+  pacman: [zsh, git, tmux, curl, unzip, mise, neovim, fzf, ripgrep, fd, bat, eza, zoxide, atuin, vivid, usage, jq]
+  aur: [sesh-bin, zsh-patina-bin]
+  pacman_desktop:
+    - kitty
+    - keyd
+    - mpv
+    - network-manager-applet
+    - satty
+    - solaar
+    - tesseract-data-eng
+    - hyprland
+    - hypridle
+    - hyprlock
+    - hyprsunset
+    - hyprpicker
+    - hyprshot
+    - waybar
+    - dunst
+    - awww
+    - brightnessctl
+    - pavucontrol
+    - polkit-kde-agent
+    - ttf-jetbrains-mono-nerd
+    - udiskie
+    - wl-clipboard
+    - xdg-desktop-portal-hyprland
+  aur_desktop: [hyprdynamicmonitors-bin, vicinae-bin, wayland-pipewire-idle-inhibit, waypaper]

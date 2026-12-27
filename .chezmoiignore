@@ -1,0 +1,32 @@
+README.md
+system
+
+{{ if lookPath "pacman" }}
+.config/mise/conf.d
+{{ else }}
+.config/paru
+{{ end }}
+
+# Needs a screen
+{{ if .headless }}
+.config/kitty
+.config/mpv
+{{ end }}
+
+# Needs Linux and a screen
+{{ if or .headless (ne .chezmoi.os "linux") }}
+.config/dunst
+.config/gowall
+.config/gtk-3.0
+.config/hypr
+.config/hyprdynamicmonitors
+.config/shell/desktopProfile
+.config/solaar
+.config/systemd
+.config/vicinae
+.config/waybar
+.config/wireplumber
+.local/bin
+.local/share/applications
+.local/share/icons
+{{ end }}

@@ -1,0 +1,9 @@
+{{- $headless := false -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{-   $headless = promptBoolOnce . "headless" "Is this machine headless (no screen)" false -}}
+{{- end -}}
+[data]
+    headless = {{ $headless }}
+
+[add]
+    secrets = "error"

@@ -1,4 +1,5 @@
 [tools]
+carapace = "latest"
 delta = "latest"
 java = "temurin-17"
 lazygit = "latest"
@@ -6,13 +7,13 @@ lua-language-server = "latest"
 node = "22"
 "npm:@vtsls/language-server" = "latest"
 "npm:tsx" = "latest"
-"npm:typescript" = "latest"
+"npm:typescript" = "5.9.3"
 pnpm = "latest"
 shfmt = "latest"
 stylua = "latest"
+tree-sitter = "latest"
 
 [settings]
-hook_env.chpwd_only = true
 not_found_auto_install = false
 
 [settings.npm]

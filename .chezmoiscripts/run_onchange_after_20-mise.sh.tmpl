@@ -1,0 +1,7 @@
+#!/bin/bash
+# {{ include "dot_config/mise/config.toml" | sha256sum }}
+# {{ include "dot_config/mise/conf.d/cli.toml" | sha256sum }}
+set -e
+export PATH="$HOME/.local/bin:$PATH"
+command -v mise >/dev/null || curl -fsSL https://mise.run | sh
+mise install --yes

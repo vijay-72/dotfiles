@@ -1,0 +1,31 @@
+# Everyday terminal tools. Arch skips this file and uses pacman.
+[tools]
+eza = { version = "latest", os = ["linux"] }
+fd = "latest"
+fzf = "latest"
+jq = "latest"
+neovim = "latest"
+ripgrep = "latest"
+usage = "latest"
+vivid = "latest"
+zoxide = "latest"
+"github:joshmedeski/sesh" = "latest"
+
+# These Linux builds are static. The default ones need a recent glibc.
+[tools."github:atuinsh/atuin"]
+version = "latest"
+[tools."github:atuinsh/atuin".platforms]
+linux-x64 = { asset_pattern = "atuin-x86_64-unknown-linux-musl.tar.gz" }
+linux-arm64 = { asset_pattern = "atuin-aarch64-unknown-linux-musl.tar.gz" }
+
+[tools."github:sharkdp/bat"]
+version = "latest"
+[tools."github:sharkdp/bat".platforms]
+linux-x64 = { asset_pattern = "bat-*-x86_64-unknown-linux-musl.tar.gz" }
+linux-arm64 = { asset_pattern = "bat-*-aarch64-unknown-linux-musl.tar.gz" }
+
+[tools."github:michel-kraemer/zsh-patina"]
+version = "latest"
+[tools."github:michel-kraemer/zsh-patina".platforms]
+linux-x64 = { asset_pattern = "zsh-patina-*-x86_64-unknown-linux-musl.tar.gz" }
+linux-arm64 = { asset_pattern = "zsh-patina-*-aarch64-unknown-linux-musl.tar.gz" }
