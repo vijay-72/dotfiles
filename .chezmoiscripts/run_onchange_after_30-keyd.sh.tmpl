@@ -1,0 +1,9 @@
+{{ if and (eq .chezmoi.os "linux") (not .headless) -}}
+#!/bin/bash
+# {{ include "system/keyd.conf" | sha256sum }}
+command -v keyd >/dev/null || exit 0
+cmp -s "{{ .chezmoi.sourceDir }}/system/keyd.conf" /etc/keyd/default.conf && exit 0
+sudo install -Dm644 "{{ .chezmoi.sourceDir }}/system/keyd.conf" /etc/keyd/default.conf
+sudo systemctl enable --now keyd
+sudo keyd reload
+{{ end -}}

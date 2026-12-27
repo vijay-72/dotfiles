@@ -1,0 +1,35 @@
+themes:
+  - name: "kanso_zen"
+    colors:
+      # Core zen backgrounds (darkest to lighter)
+      - "#090E13" # zen0 - main background
+      - "#1C1E25" # zen1
+      - "#22262D" # zen2
+      - "#393B44" # zen3
+
+      # Zen blue accents
+      - "#223249" # zenBlue1 - popup/float bg
+      - "#2D4F67" # zenBlue2 - search highlight
+
+      # Foreground colors
+      - "#C5C9C7" # inkWhite - main text
+      - "#f2f1ef" # fujiWhite - bright text
+      - "#A4A7A4" # inkGray - dimmed text
+      - "#909398" # inkGray1 - operators
+      - "#75797f" # inkGray2 - comments
+      - "#5C6066" # inkGray3/inkAsh - subtle text
+
+      # Syntax highlighting colors (what you see in your terminal)
+      - "#8a9a7b" # inkGreen2 - strings
+      - "#a292a3" # inkPink - numbers
+      - "#b6927b" # inkOrange - constants
+      - "#8992a7" # inkViolet - keywords/identifiers
+      - "#8ba4b0" # inkBlue2 - functions
+      - "#8ea4a2" # inkAqua - types
+      - "#c4746e" # inkRed - regex/errors
+      - "#c4b28a" # inkYellow - special elements
+
+      # Additional zen accent colors
+      - "#87a987" # inkGreen - alt green
+      - "#6A9589" # zenAqua1 - zen aqua
+      - "#949fb5" # inkTeal - teal accent

@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -eu
+
+exec >/dev/null 2>&1
+
+text=${1-}
+
+printf '%s' "$text" | wl-copy --type text/plain --sensitive
+sleep "${HANDY_PASTE_DELAY:-0.08}"
+wtype -M ctrl -M shift -k v

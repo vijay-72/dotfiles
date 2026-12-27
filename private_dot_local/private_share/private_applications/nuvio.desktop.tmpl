@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Nuvio
+Comment=Nuvio Media Player
+# Hyprland doesn't scale XWayland apps, so scale the UI here
+Exec=env GDK_SCALE=2 "_JAVA_OPTIONS=-Djava.util.prefs.userRoot={{ .chezmoi.homeDir }}/.config/java -Dsun.java2d.uiScale=2" /opt/nuvio/bin/Nuvio %u
+Icon=nuvio
+Terminal=false
+Categories=AudioVideo;
+StartupNotify=true
+StartupWMClass=com-nuvio-app-MainKt
+MimeType=x-scheme-handler/nuvio;x-scheme-handler/stremio;

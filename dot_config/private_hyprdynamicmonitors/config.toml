@@ -1,0 +1,56 @@
+[general]
+destination = "$HOME/.config/hypr/monitors.conf"
+post_apply_exec = "hyprctl reload"
+
+[power_events]
+
+[power_events.dbus_query_object]
+path = "/org/freedesktop/UPower/devices/line_power_ADP1"
+
+[[power_events.dbus_signal_match_rules]]
+object_path = "/org/freedesktop/UPower/devices/line_power_ADP1"
+
+
+[profiles.Dual-Screen]
+config_file = "$HOME/.config/hyprdynamicmonitors/hyprconfigs/Dual-Screen.go.tmpl"
+config_file_type = "template"
+[profiles.Dual-Screen.conditions]
+lid_state = "Opened"
+
+[[profiles.Dual-Screen.conditions.required_monitors]]
+description = "Samsung Display Corp. 0x4170"
+monitor_tag = "laptop"
+
+[[profiles.Dual-Screen.conditions.required_monitors]]
+description = "^Dell Inc. DELL S2725QC"
+match_description_using_regex = true
+monitor_tag = "dell"
+name = "DP-2"
+
+
+[profiles.Monitor-Only]
+config_file = "$HOME/.config/hyprdynamicmonitors/hyprconfigs/Monitor-Only.go.tmpl"
+config_file_type = "template"
+[profiles.Monitor-Only.conditions]
+lid_state = "Closed"
+
+[[profiles.Monitor-Only.conditions.required_monitors]]
+description = "Samsung Display Corp. 0x4170"
+monitor_tag = "laptop"
+
+[[profiles.Monitor-Only.conditions.required_monitors]]
+description = "^Dell Inc. DELL S2725QC"
+match_description_using_regex = true
+monitor_tag = "dell"
+name = "DP-2"
+
+
+[profiles.laptop_only]
+config_file = "$HOME/.config/hyprdynamicmonitors/hyprconfigs/laptop_only.go.tmpl"
+config_file_type = "template"
+[profiles.laptop_only.conditions]
+
+[[profiles.laptop_only.conditions.required_monitors]]
+name = "eDP-1"
+description = "Samsung Display Corp. 0x4170"
+monitor_tag = "monitor0"

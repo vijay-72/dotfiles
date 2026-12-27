@@ -1,0 +1,5 @@
+#!/bin/bash
+FILE="${1#nvim://file}"
+FILE=$(python3 -c "import urllib.parse,sys; print(urllib.parse.unquote(sys.argv[1]))" "$FILE")
+
+tmux new-window nvim "$FILE"

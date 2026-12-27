@@ -1,0 +1,112 @@
+{
+  "layer": "bottom",
+  "position": "top",
+  "reload_style_on_change": true,
+
+   "modules-left": [ "hyprland/workspaces", "hyprland/submap" ],
+  "modules-right": [ "pulseaudio", "cpu","memory", "temperature", "battery","clock#time", "group/traygroup" ],
+
+  "group/traygroup": {
+	  "orientation": "horizontal",
+	  "modules": [ "custom/tray-icon",  "tray" ],
+	  "drawer": {
+        "transition-duration": 500,
+        "transition-left-to-right": false,
+      },
+  },
+
+  "custom/tray-icon": {
+	"format": "<span size='10000'></span>",
+	"tooltip": false
+  },
+
+    "pulseaudio": {
+        "format": "<span foreground='#d79921'>{icon}  </span>{volume}%",
+        "format-muted": "<span foreground='#d79921'>  </span>{volume}%",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol",
+	"max-volume": 150
+    },
+
+  "memory": {
+    "interval": 10,
+    "format": "<span foreground='#d79921'> </span>{used:0.1f}GiB"
+  },
+
+  "hyprland/workspaces": {
+      "format": "{icon}",
+      "sort-by": "number",
+      "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+      "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+      "persistent-workspaces": {
+          "*": [1, 2, 3, 4, 5, 6]
+      },
+      "format-icons": {
+        "1": "",
+          "2": "",
+          "3": "󰂓",
+          "4": "",
+          "5": "󱜅",
+          "6": "󰙯",
+          "7": "",
+          "8": "",
+      }
+
+  },
+    "cpu": {
+    "interval": 10,
+    "format": "<span foreground='#d79921'>  </span>{}",
+        "tooltip": false
+    },
+    "temperature": {
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 80,
+        "format": "<span foreground='#d79921'>{icon} </span>{temperatureC}°C",
+        "format-icons": ["", "", ""]
+    },
+
+    "battery": {
+        "states": {
+            "warning": 35,
+            "critical": 20
+        },
+        "events": {
+            "on-discharging-warning": "notify-send -r 9992 -i battery-alert 'Low battery' \"$(cat /sys/class/power_supply/BAT0/capacity)% left\"",
+            "on-discharging-critical": "notify-send -r 9992 -u critical -i battery-alert 'Battery very low' \"$(cat /sys/class/power_supply/BAT0/capacity)% left. Plug in now.\"",
+            "on-charging-100": "notify-send -r 9991 -i battery 'Battery full'",
+            "on-charging": "notify-send -r 9992 -i battery-charging 'Charging'",
+            "on-discharging": "notify-send -r 9991 -i battery-discharging 'On battery' \"$(cat /sys/class/power_supply/BAT0/capacity)% left\""
+        },
+        "format": "<span foreground='#d79921'>{icon}  </span>{capacity}%",
+        "format-charging": "<span foreground='#d79921'> </span>{capacity}%",
+        "format-plugged": "<span foreground='#d79921'>  </span>{capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+  "clock#time": {
+    "format": "<span foreground='#d79921' size='10000'>  </span>{:%I:%M %p} ",
+    "format-alt": "<span foreground='#d79921' size='10000'>  </span>{:%Y-%m-%d}",
+  },
+
+  "tray": {
+    "icon-size": 14,
+    "spacing": 10,
+	"show-passive-items": true
+  },
+
+  "hyprland/submap": {
+    "format": "{}",
+    "tooltip": false
+  },
+
+}
+
+// vim:ft=jsonc

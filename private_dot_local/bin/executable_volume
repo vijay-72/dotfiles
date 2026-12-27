@@ -1,0 +1,44 @@
+#!/bin/sh
+
+STEP=5
+
+case $1 in
+up)
+  pactl set-sink-mute @DEFAULT_SINK@ 0
+  pactl set-sink-volume @DEFAULT_SINK@ +${STEP}%
+  ;;
+down)
+  pactl set-sink-mute @DEFAULT_SINK@ 0
+  pactl set-sink-volume @DEFAULT_SINK@ -${STEP}%
+  ;;
+mute)
+  pactl set-sink-mute @DEFAULT_SINK@ toggle
+  ;;
+esac
+
+VOLUME_INFO=$(pactl get-sink-volume @DEFAULT_SINK@ | head -n 1)
+MUTE_STATUS=$(pactl get-sink-mute @DEFAULT_SINK@)
+
+VOLUME=$(echo "$VOLUME_INFO" | grep -Po '\d+(?=%)' | head -n 1)
+
+if echo "$MUTE_STATUS" | grep -q "yes"; then
+  IS_MUTED=1
+else
+  IS_MUTED=0
+fi
+
+if [ "$IS_MUTED" -eq 1 ]; then
+  ICON="mute"
+  TEXT="Volume muted"
+else
+  if [ "$VOLUME" -lt 33 ]; then
+    ICON="low"
+  elif [ "$VOLUME" -lt 75 ]; then
+    ICON="medium"
+  else
+    ICON="high"
+  fi
+  TEXT="Volume: ${VOLUME}%"
+fi
+
+dunstify -a "Volume" -r 9993 -h int:value:"$VOLUME" -i "volume-$ICON" "Volume" "$TEXT" -t 2000
