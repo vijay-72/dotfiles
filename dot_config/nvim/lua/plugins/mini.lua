@@ -1,49 +1,70 @@
 return {
-  'echasnovski/mini.nvim',
-  config = function()
-    local clue = require('mini.clue')
-    clue.setup({
-      triggers = {
-        -- Leader triggers
-        { mode = 'n', keys = '<Leader>' },
-        { mode = 'x', keys = '<Leader>' },
+	"echasnovski/mini.nvim",
+	config = function()
+		-- This takes over the built-in `s`; use `cl` for that.
+		require("mini.surround").setup()
 
-        -- Built-in completion
-        { mode = 'i', keys = '<C-x>' },
+		local clue = require("mini.clue")
 
-        -- `g` key
-        { mode = 'n', keys = 'g' },
-        { mode = 'x', keys = 'g' },
+		clue.setup({
+			triggers = {
+				-- Leader triggers
+				{ mode = "n", keys = "<Leader>" },
+				{ mode = "x", keys = "<Leader>" },
 
-        -- Marks
-        { mode = 'n', keys = "'" },
-        { mode = 'n', keys = '`' },
-        { mode = 'x', keys = "'" },
-        { mode = 'x', keys = '`' },
+				-- Built-in completion
+				{ mode = "i", keys = "<C-x>" },
 
-        -- Registers
-        { mode = 'n', keys = '"' },
-        { mode = 'x', keys = '"' },
-        { mode = 'i', keys = '<C-r>' },
-        { mode = 'c', keys = '<C-r>' },
+				-- `g` key
+				{ mode = "n", keys = "g" },
+				{ mode = "x", keys = "g" },
 
-        -- Window commands
-        { mode = 'n', keys = '<C-w>' },
+				-- Marks
+				{ mode = "n", keys = "'" },
+				{ mode = "n", keys = "`" },
+				{ mode = "x", keys = "'" },
+				{ mode = "x", keys = "`" },
 
-        -- `z` key
-        { mode = 'n', keys = 'z' },
-        { mode = 'x', keys = 'z' },
-      },
+				-- Registers
+				{ mode = "n", keys = '"' },
+				{ mode = "x", keys = '"' },
+				{ mode = "i", keys = "<C-r>" },
+				{ mode = "c", keys = "<C-r>" },
 
-      clues = {
-        -- Enhance this by adding descriptions for <Leader> mapping groups
-        clue.gen_clues.builtin_completion(),
-        clue.gen_clues.g(),
-        clue.gen_clues.marks(),
-        clue.gen_clues.registers(),
-        clue.gen_clues.windows(),
-        clue.gen_clues.z(),
-      },
-    })
-  end
+				-- Window commands
+				{ mode = "n", keys = "<C-w>" },
+
+				-- Bracket pairs
+				{ mode = "n", keys = "[" },
+				{ mode = "n", keys = "]" },
+
+				-- `z` key
+				{ mode = "n", keys = "z" },
+				{ mode = "x", keys = "z" },
+			},
+
+			clues = {
+				clue.gen_clues.builtin_completion(),
+				clue.gen_clues.g(),
+				clue.gen_clues.marks(),
+				clue.gen_clues.registers(),
+				clue.gen_clues.windows(),
+				clue.gen_clues.z(),
+
+				{ mode = "n", keys = "<Leader>f", desc = "+find" },
+				{ mode = "x", keys = "<Leader>f", desc = "+find" },
+				{ mode = "n", keys = "<Leader>g", desc = "+git" },
+				{ mode = "n", keys = "<Leader>c", desc = "+code" },
+				{ mode = "x", keys = "<Leader>c", desc = "+code" },
+				{ mode = "n", keys = "<Leader>t", desc = "+toggle" },
+				{ mode = "n", keys = "<Leader>s", desc = "+select (treesitter)" },
+				{ mode = "n", keys = "<Leader>y", desc = "yank to clipboard" },
+			},
+
+			window = {
+				delay = 300,
+				config = { border = "rounded" },
+			},
+		})
+	end,
 }

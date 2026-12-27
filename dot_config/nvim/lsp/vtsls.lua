@@ -1,17 +1,16 @@
+---@type vim.lsp.Config
 return {
 	cmd = { "vtsls", "--stdio" },
 	filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
-	root_dir = function(bufnr, cb)
-		local fname = vim.uri_to_fname(vim.uri_from_bufnr(bufnr))
+	root_dir = function(bufnr, on_dir)
+		-- Lockfile first, so a monorepo gets one server.
+		local root = vim.fs.root(bufnr, {
+			{ "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock", "bun.lockb" },
+			{ "tsconfig.json", "jsconfig.json" },
+			{ ".git" },
+		}) or vim.fn.getcwd()
 
-		local ts_root = vim.fs.find("tsconfig.json", { upward = true, path = fname })[1]
-		local git_root = vim.fs.find(".git", { upward = true, path = fname })[1]
-
-		if git_root then
-			cb(vim.fn.fnamemodify(git_root, ":h"))
-		elseif ts_root then
-			cb(vim.fn.fnamemodify(ts_root, ":h"))
-		end
+		on_dir(root)
 	end,
 	settings = {
 		complete_function_calls = true,

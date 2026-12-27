@@ -33,6 +33,8 @@ vim.opt.backup = false
 vim.opt.undodir = vim.fn.stdpath("data") .. "/undo"
 vim.opt.undofile = true
 
+vim.opt.updatetime = 300
+
 vim.o.winborder = "rounded"
 
 -- Disable health checks for these providers.
@@ -40,3 +42,25 @@ vim.g.loaded_node_provider = 0
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
+
+-- Copy over SSH with OSC 52. Paste returns the last yank, because many
+-- terminals never answer a paste request.
+if vim.env.SSH_CONNECTION then
+	local osc52 = require("vim.ui.clipboard.osc52")
+	local last = { { "" }, "v" }
+	local function copy(reg)
+		local send = osc52.copy(reg)
+		return function(lines, regtype)
+			last = { lines, regtype }
+			send(lines)
+		end
+	end
+	local function paste()
+		return last
+	end
+	vim.g.clipboard = {
+		name = "OSC 52 (copy only)",
+		copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+		paste = { ["+"] = paste, ["*"] = paste },
+	}
+end

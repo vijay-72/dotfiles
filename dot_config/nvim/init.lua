@@ -16,7 +16,7 @@ vim.opt.rtp:prepend(lazypath)
 require("settings")
 require("autocmds")
 require("lsp")
-require("keymaps").setup.regular()
+require("keymaps")
 
 require("lazy").setup({
 	ui = { border = "rounded" },
@@ -40,3 +40,8 @@ require("lazy").setup({
 		},
 	},
 })
+
+local override = vim.fs.normalize("~/.config/local/nvim.lua")
+if vim.uv.fs_stat(override) then
+	dofile(override)
+end
