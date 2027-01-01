@@ -113,21 +113,10 @@ zstyle ':completion:*:(ssh|scp|sftp|rsync|slogin|ssh-copy-id):*:users' ignored-p
 # INITIALIZE COMPLETION SYSTEM
 #------------------------------------------------------------------------------
 
-# Enable the "new" completion system (compsys), rebuilding .zcompdump at most once every 24h.
-autoload -Uz compinit
-_zcompdump="$ZDOTDIR/.zcompdump"
-_zcompdump_fresh=("$_zcompdump"(N.mh-24))
-if (( $#_zcompdump_fresh )); then
-  compinit -C -d "$_zcompdump"
-else
-  compinit -d "$_zcompdump"
-  touch "$_zcompdump"
-fi
+# Enable the "new" completion system (compsys).
+autoload -Uz compinit && compinit
 _comp_options+=(globdots)
-{
-  [[ -s "$_zcompdump" && (! -s "$_zcompdump.zwc" || "$_zcompdump" -nt "$_zcompdump.zwc") ]] && zcompile "$_zcompdump"
-} &!
-unset _zcompdump _zcompdump_fresh
+[[ $ZDOTDIR/.zcompdump.zwc -nt $ZDOTDIR/.zcompdump ]] || zcompile-many $ZDOTDIR/.zcompdump
 
 
 #------------------------------------------------------------------------------

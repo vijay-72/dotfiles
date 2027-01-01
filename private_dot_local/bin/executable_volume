@@ -1,12 +1,11 @@
 #!/bin/sh
 
 STEP=5
-MAX_LIMIT=1.5
 
 case $1 in
 up)
   wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
-  wpctl set-volume -l "$MAX_LIMIT" @DEFAULT_AUDIO_SINK@ "${STEP}%+"
+  wpctl set-volume @DEFAULT_AUDIO_SINK@ "${STEP}%+"
   ;;
 down)
   wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
