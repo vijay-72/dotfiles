@@ -5,7 +5,7 @@ version = 1
 name = "Gruvbox Material Hard"
 description = "Warm obsidian Gruvbox Material Dark Hard palette"
 variant = "dark"
-icon = "icons/gruvbox.png"
+icon = "/usr/share/vicinae/themes/icons/gruvbox.png"
 
 [colors.core]
 background = "#1d2021"
@@ -13,6 +13,18 @@ foreground = "#d4be98"
 secondary_background = "#282828"
 border = "#3c3836"
 accent = "#d8a657"
+accent_foreground = "#1d2021"
+
+[colors.text]
+muted = "#a89984"
+placeholder = "#928374"
+
+[colors.text.selection]
+background = "#d8a657"
+foreground = "#1d2021"
+
+[colors.input]
+border_focus = "#d8a657"
 
 [colors.accents]
 blue = "#7daea3"
@@ -40,3 +52,6 @@ emphasis = "colors.accents.orange"
 [colors.list.item.selection]
 background = "#32302f"
 secondary_background = "#3c3836"
+
+[colors.grid.item]
+background = "#282828"

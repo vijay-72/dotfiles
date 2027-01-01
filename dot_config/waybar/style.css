@@ -7,7 +7,8 @@
 
 @define-color fg_primary   #d4be98;
 @define-color fg_secondary #a89984;
-@define-color fg_muted     #665c54;
+@define-color fg_subtle    #928374;
+@define-color fg_muted     #7c6f64;
 
 @define-color accent #d8a657;
 @define-color sage   #a9b665;
@@ -45,16 +46,16 @@ window#waybar.hidden {
   padding: 0 5px;
 }
 
-/* Left island — workspaces (nested radius: 10px outer - 3px padding = 7px) */
+/* Left island — workspaces (concentric inner radius: 10px outer - 1px border - 3px padding = 6px) */
 #workspaces {
-  padding: 3px 4px;
+  padding: 3px;
   background: transparent;
 }
 
 #workspaces button {
   padding: 0 10px;
   margin: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   color: @fg_secondary;
   background: transparent;
 }
@@ -83,9 +84,9 @@ window#waybar.hidden {
 #submap {
   background-color: @accent;
   color: #1d2021;
-  border-radius: 7px;
+  border-radius: 6px;
   padding: 0 9px;
-  margin: 3px 4px 3px 0;
+  margin: 3px 3px 3px 0;
 }
 
 /* Center island — pure clock pill */
@@ -123,8 +124,20 @@ window#waybar.hidden {
   color: @accent;
 }
 
+#pulseaudio {
+  min-width: 56px;
+}
+
+#cpu {
+  min-width: 44px;
+}
+
+#memory {
+  min-width: 56px;
+}
+
 #pulseaudio.muted {
-  color: @fg_muted;
+  color: @fg_subtle;
 }
 
 #power-profiles-daemon.performance {
@@ -132,7 +145,7 @@ window#waybar.hidden {
 }
 
 #power-profiles-daemon.balanced {
-  color: @fg_secondary;
+  color: @fg_subtle;
 }
 
 #power-profiles-daemon.power-saver {
@@ -154,8 +167,8 @@ window#waybar.hidden {
 }
 
 #custom-tray-icon {
-  color: @fg_muted;
-  padding: 0 6px 0 4px;
+  color: @fg_subtle;
+  padding: 0 10px 0 8px;
 }
 
 #tray {

@@ -21,19 +21,19 @@ VOLUME=$(printf '%s\n' "$STATUS" | awk '{printf "%d", $2 * 100 + 0.5}')
 
 case "$STATUS" in
   *MUTED*)
-    ICON="mute"
-    TEXT="Volume muted"
+    ICON="audio-volume-muted"
+    TEXT="Muted"
     ;;
   *)
     if [ "$VOLUME" -lt 33 ]; then
-      ICON="low"
+      ICON="audio-volume-low"
     elif [ "$VOLUME" -lt 75 ]; then
-      ICON="medium"
+      ICON="audio-volume-medium"
     else
-      ICON="high"
+      ICON="audio-volume-high"
     fi
-    TEXT="Volume: ${VOLUME}%"
+    TEXT="${VOLUME}%"
     ;;
 esac
 
-dunstify -a "Volume" -r 9993 -h int:value:"$VOLUME" -i "volume-$ICON" "Volume" "$TEXT" -t 2000
+dunstify -a "Volume" -r 9993 -h int:value:"$VOLUME" -i "$ICON" "Volume" "$TEXT" -t 2000

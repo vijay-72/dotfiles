@@ -1,69 +1,98 @@
 [global]
-font                            = Adwaita Sans 10
-notification_limit              = 3
+    ### Display & Geometry ###
+    follow                          = mouse
+    width                           = 340
+    height                          = (0, 320)
+    origin                          = top-right
+    offset                          = (10, 12)
+    notification_limit              = 4
+    indicate_hidden                 = true
 
-frame_width                     = 1
-width                           = 340
-height                          = (0, 320)
-origin                          = top-right
-offset                          = (10, 12)
-corner_radius                   = 10
+    ### Surface & Spacing (Gruvbox Material Obsidian, synced with Waybar/Hyprland) ###
+    corner_radius                   = 10
+    corners                         = all
+    frame_width                     = 1
+    frame_color                     = "#d4be9826"
+    padding                         = 12
+    horizontal_padding              = 14
+    text_icon_padding               = 14
+    gap_size                        = 8
 
-min_icon_size                   = 24
-max_icon_size                   = 36
-enable_recursive_icon_lookup    = true
-icon_theme                      = "Papirus-Dark, Adwaita"
-icon_path                       = {{ .chezmoi.homeDir }}/.local/share/icons/dunst
-icon_corner_radius              = 6
+    ### Typography ###
+    font                            = Adwaita Sans 10
+    line_height                     = 3
+    markup                          = full
+    format                          = "<b>%s</b>\n<span alpha='51118' font_features='tnum'>%b</span>"
+    alignment                       = left
+    vertical_alignment              = center
+    word_wrap                       = yes
+    ellipsize                       = end
+    show_age_threshold              = 60
+    stack_duplicates                = true
+    hide_duplicate_count            = false
+    show_indicators                 = false
 
-indicate_hidden                 = false
-separator_height                = 1
-padding                         = 12
-horizontal_padding              = 14
-text_icon_padding               = 14
-gap_size                        = 8
-separator_color                 = frame
+    ### Icons ###
+    enable_recursive_icon_lookup    = true
+    icon_theme                      = "Papirus-Dark, Adwaita"
+    icon_position                   = left
+    min_icon_size                   = 24
+    max_icon_size                   = 36
+    icon_corner_radius              = 6
+    icon_corners                    = all
 
-progress_bar                    = true
-progress_bar_height             = 6
-progress_bar_frame_width        = 0
-progress_bar_corner_radius      = 3
-progress_bar_min_width          = 160
-progress_bar_max_width          = 300
+    ### Progress Bar (1px hairline track so 0–100% scale stays legible) ###
+    progress_bar                    = true
+    progress_bar_height             = 8
+    progress_bar_frame_width        = 1
+    progress_bar_corner_radius      = 4
+    progress_bar_corners            = all
+    progress_bar_min_width          = 160
+    progress_bar_max_width          = 312
+    progress_bar_horizontal_alignment = left
 
-sort                            = update
-format                          = "<b><span foreground='#d8a657'>%s</span></b>\n<span foreground='#d4be98'>%b</span>"
-show_indicators                 = false
-timeout                         = 5
+    ### Behavior & Interaction ###
+    sort                            = update
+    idle_threshold                  = 120
+    sticky_history                  = yes
+    history_length                  = 30
+    enable_posix_regex              = true
+    dmenu                           = /usr/bin/vicinae dmenu -p "Notification action..."
+    browser                         = /usr/bin/xdg-open
 
-mouse_left_click                = close_current
-mouse_middle_click              = do_action, close_current
-mouse_right_click               = close_all
+    mouse_left_click                = close_current
+    mouse_middle_click              = do_action, close_current
+    mouse_right_click               = close_all
 
-follow                          = mouse
-
-background                      = "#1d2021ee"
-foreground                      = "#d4be98"
-frame_color                     = "#504945"
-highlight                       = "#d8a657"
+[experimental]
+    # Dunst 1.13 Wayland: pause dismiss timer while hovered (Sonner / macOS patience)
+    pause_on_mouse_over             = true
 
 [urgency_low]
-background                      = "#1d2021ee"
-foreground                      = "#a89984"
-frame_color                     = "#504945"
-highlight                       = "#89b482"
-timeout                         = 4
+    background                      = "#1d2021ee"
+    foreground                      = "#d4be98"
+    frame_color                     = "#d4be981f"
+    highlight                       = "#89b482"
+    timeout                         = 4
 
 [urgency_normal]
-background                      = "#1d2021ee"
-foreground                      = "#d4be98"
-frame_color                     = "#504945"
-highlight                       = "#d8a657"
-timeout                         = 5
+    background                      = "#1d2021ee"
+    foreground                      = "#ebdbb2"
+    frame_color                     = "#d4be9826"
+    highlight                       = "#d8a657"
+    timeout                         = 5
 
 [urgency_critical]
-background                      = "#282221f2"
-foreground                      = "#ebdbb2"
-frame_color                     = "#ea6962"
-highlight                       = "#ea6962"
-timeout                         = 0
+    background                      = "#282221f2"
+    foreground                      = "#fbf1c7"
+    frame_color                     = "#ea6962cc"
+    highlight                       = "#ea6962"
+    default_icon                    = dialog-warning
+    override_pause_level            = 60
+    timeout                         = 0
+
+[osd]
+    appname                         = "^(Volume|Backlight|hyprsunset)$"
+    history_ignore                  = yes
+    set_transient                   = yes
+    override_pause_level            = 100

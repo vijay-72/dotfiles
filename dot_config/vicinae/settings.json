@@ -3,7 +3,7 @@
    "keybinding": "emacs",
    "font": {
       "normal": {
-         "family": "auto"
+         "family": "Adwaita Sans"
       }
    },
    "theme": {
@@ -23,6 +23,11 @@
       "client_side_decorations": {
          "enabled": true,
          "border_width": 1
+      },
+      "layer_shell": {
+         "enabled": true,
+         "keyboard_interactivity": "on_demand",
+         "layer": "top"
       }
    },
    "telemetry": {
