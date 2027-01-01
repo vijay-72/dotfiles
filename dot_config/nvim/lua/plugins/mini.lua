@@ -4,6 +4,10 @@ return {
 		-- This takes over the built-in `s`; use `cl` for that.
 		require("mini.surround").setup()
 
+		local diff = require("mini.diff")
+		diff.setup()
+		vim.keymap.set("n", "<leader>go", diff.toggle_overlay, { desc = "Toggle inline git diff overlay" })
+
 		local clue = require("mini.clue")
 
 		clue.setup({

@@ -30,6 +30,7 @@ vim.opt.conceallevel = 1
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.undofile = true
+vim.opt.autoread = true
 
 vim.opt.updatetime = 300
 

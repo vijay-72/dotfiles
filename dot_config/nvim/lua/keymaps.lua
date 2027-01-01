@@ -24,6 +24,26 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>", { silent = true, desc = "Cle
 
 vim.keymap.set({ "n", "x" }, "<leader>y", [["+y]], { silent = true, desc = "Yank to system clipboard" })
 vim.keymap.set("n", "<leader>Y", [["+Y]], { silent = true, desc = "Yank line to system clipboard" })
+vim.keymap.set({ "n", "x" }, "<leader>yp", function()
+	local path = vim.fn.expand("%:.")
+	if path == "" then
+		return
+	end
+	local mode = vim.fn.mode()
+	local ref
+	if mode == "v" or mode == "V" or mode == "\22" then
+		local l1 = vim.fn.line("v")
+		local l2 = vim.fn.line(".")
+		if l1 > l2 then
+			l1, l2 = l2, l1
+		end
+		ref = l1 == l2 and ("@%s:%d"):format(path, l1) or ("@%s:%d-%d"):format(path, l1, l2)
+	else
+		ref = ("@%s:%d"):format(path, vim.fn.line("."))
+	end
+	vim.fn.setreg("+", ref)
+	vim.notify("Copied " .. ref, vim.log.levels.INFO)
+end, { silent = true, desc = "Yank @path:line(s) for agent context" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { silent = true, desc = "Move selection down" })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { silent = true, desc = "Move selection up" })
 vim.keymap.set("x", "<", "<gv", { silent = true, desc = "Dedent selection" })

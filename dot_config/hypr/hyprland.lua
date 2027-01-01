@@ -17,10 +17,9 @@ hl.on("hyprland.start", function()
         hl.exec_cmd(cmd)
     end
 
-    hl.exec_cmd("firefox",                   { workspace = "2 silent" })
-    hl.exec_cmd("firefox-developer-edition", { workspace = "3 silent" })
-    hl.exec_cmd("obsidian",                  { workspace = "4 silent" })
-    hl.exec_cmd("kitty",                     { workspace = "1" })
+    hl.exec_cmd("firefox",  { workspace = "2 silent" })
+    hl.exec_cmd("obsidian", { workspace = "4 silent" })
+    hl.exec_cmd("kitty",    { workspace = "1" })
 end)
 
 
@@ -158,9 +157,15 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name      = "firefox-dev-on-ws3",
+    name      = "t3code-on-ws3",
+    match     = { class = "^(com\\.t3tools\\.T3Code)$" },
+    workspace = "3",
+})
+
+hl.window_rule({
+    name      = "firefox-dev-on-ws7",
     match     = { class = "^(firefox-developer-edition)$", title = "negative:^(Picture-in-Picture)$" },
-    workspace = "3 silent",
+    workspace = "7 silent",
 })
 
 hl.window_rule({

@@ -1,5 +1,49 @@
 #!/bin/bash
-FILE="${1#nvim://file}"
-FILE=$(python3 -c "import urllib.parse,sys; print(urllib.parse.unquote(sys.argv[1]))" "$FILE")
+set -euo pipefail
 
-tmux new-window nvim "$FILE"
+URI="${1:-}"
+[ -n "$URI" ] || exit 0
+
+RAW="${URI#nvim://file}"
+DECODED=$(python3 -c 'import urllib.parse, sys; print(urllib.parse.unquote(sys.argv[1]))' "$RAW")
+
+FILE="$DECODED"
+LINE=""
+COL=""
+
+if [[ "$FILE" =~ ^(.+)#L([0-9]+)$ ]]; then
+  FILE="${BASH_REMATCH[1]}"
+  LINE="${BASH_REMATCH[2]}"
+elif [[ "$FILE" =~ ^(.+):([0-9]+):([0-9]+)$ ]]; then
+  FILE="${BASH_REMATCH[1]}"
+  LINE="${BASH_REMATCH[2]}"
+  COL="${BASH_REMATCH[3]}"
+elif [[ "$FILE" =~ ^(.+):([0-9]+)$ ]]; then
+  FILE="${BASH_REMATCH[1]}"
+  LINE="${BASH_REMATCH[2]}"
+fi
+
+DIR=$(dirname "$FILE")
+ROOT=$(git -C "$DIR" rev-parse --show-toplevel 2>/dev/null || printf '%s' "$DIR")
+
+NVIM_ARGS=()
+if [ -n "$LINE" ] && [ -n "$COL" ]; then
+  NVIM_ARGS+=("+call cursor(${LINE},${COL})")
+elif [ -n "$LINE" ]; then
+  NVIM_ARGS+=("+${LINE}")
+fi
+NVIM_ARGS+=("--" "$FILE")
+
+if tmux info >/dev/null 2>&1; then
+  TARGET=$(tmux list-sessions -F '#{session_name} #{session_path}' | awk -v r="$ROOT" '$2 == r { print $1; exit }')
+  if [ -n "$TARGET" ]; then
+    tmux new-window -t "${TARGET}:" -c "$ROOT" nvim "${NVIM_ARGS[@]}"
+    tmux switch-client -t "$TARGET" 2>/dev/null || true
+  else
+    tmux new-window -c "$ROOT" nvim "${NVIM_ARGS[@]}"
+  fi
+else
+  kitty -d "$ROOT" -e nvim "${NVIM_ARGS[@]}" >/dev/null 2>&1 &
+fi
+
+command -v hyprctl >/dev/null && hyprctl dispatch focuswindow 'class:^(kitty)$' >/dev/null 2>&1 || true
