@@ -5,12 +5,9 @@
   "gruvbox-material": { "branch": "master", "commit": "831b471aa32642bbe0ee746bb972759176ef9383" },
   "indent-blankline.nvim": { "branch": "master", "commit": "241f445e6b6e71880a5c535d450e36d9e85c9f61" },
   "lazy.nvim": { "branch": "main", "commit": "bd97f99410c0297f142a22fed82620876ac78a49" },
-  "lualine.nvim": { "branch": "master", "commit": "221ce6b2d999187044529f49da6554a92f740a96" },
   "mini.nvim": { "branch": "main", "commit": "017e1379c5a2670f4556de5354c2b8598976cb5e" },
-  "nvim-autopairs": { "branch": "master", "commit": "f44225babc62e66ab77e4a9ab3af5223cbe518e4" },
   "nvim-treesitter": { "branch": "main", "commit": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49" },
   "nvim-treesitter-textobjects": { "branch": "main", "commit": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c" },
-  "nvim-web-devicons": { "branch": "master", "commit": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b" },
   "oil.nvim": { "branch": "master", "commit": "4111fbea7a68b1f64527f3e531f78be895b286ee" },
   "precognition.nvim": { "branch": "main", "commit": "1b9d115f493ead89612669f4c51e74992205c2e3" }
 }

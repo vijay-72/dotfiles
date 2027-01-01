@@ -1,6 +1,22 @@
 return {
 	"nvim-mini/mini.nvim",
+	lazy = false,
 	config = function()
+		local icons = require("mini.icons")
+		icons.setup()
+		icons.mock_nvim_web_devicons()
+
+		require("mini.pairs").setup()
+		require("mini.statusline").setup()
+
+		-- Keep Neovim 0.12+'s built-in `an`/`in` treesitter node selection intact.
+		require("mini.ai").setup({
+			mappings = {
+				around_next = "",
+				inside_next = "",
+			},
+		})
+
 		-- This takes over the built-in `s`; use `cl` for that.
 		require("mini.surround").setup()
 
