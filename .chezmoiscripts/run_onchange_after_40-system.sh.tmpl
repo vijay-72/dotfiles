@@ -5,6 +5,8 @@
 # {{ include "system/logind.conf.d/10-lid-switch.conf" | sha256sum }}
 # {{ include "system/udev/92-viia.rules" | sha256sum }}
 # {{ include "system/t3code/policy.json" | sha256sum }}
+# {{ include "system/zram-generator.conf" | sha256sum }}
+# {{ include "system/sysctl.d/99-zram.conf" | sha256sum }}
 set -e
 
 sudo=sudo
@@ -32,9 +34,31 @@ if install_if_changed "{{ .chezmoi.sourceDir }}/system/udev/92-viia.rules" /etc/
   $sudo udevadm control --reload-rules 2>/dev/null || true
 fi
 
-# Arch PAM GNOME Keyring auto-unlock on tty login + password sync
-if command -v pacman >/dev/null && [ -f /usr/lib/security/pam_gnome_keyring.so ]; then
-  install_if_changed "{{ .chezmoi.sourceDir }}/system/pam.d/login" /etc/pam.d/login || true
-  install_if_changed "{{ .chezmoi.sourceDir }}/system/pam.d/passwd" /etc/pam.d/passwd || true
+if install_if_changed "{{ .chezmoi.sourceDir }}/system/zram-generator.conf" /etc/systemd/zram-generator.conf; then
+  $sudo systemctl daemon-reload
+  $sudo systemctl start systemd-zram-setup@zram0.service 2>/dev/null || true
+fi
+
+if install_if_changed "{{ .chezmoi.sourceDir }}/system/sysctl.d/99-zram.conf" /etc/sysctl.d/99-zram.conf; then
+  $sudo sysctl --system >/dev/null 2>&1 || true
+fi
+
+# Arch-specific system setup
+if command -v pacman >/dev/null; then
+  # PAM GNOME Keyring auto-unlock on tty login + password sync
+  if [ -f /usr/lib/security/pam_gnome_keyring.so ]; then
+    install_if_changed "{{ .chezmoi.sourceDir }}/system/pam.d/login" /etc/pam.d/login || true
+    install_if_changed "{{ .chezmoi.sourceDir }}/system/pam.d/passwd" /etc/pam.d/passwd || true
+  fi
+
+  # Enable tuned + tuned-ppd if installed
+  if [ -f /usr/lib/systemd/system/tuned-ppd.service ] && ! systemctl is-enabled --quiet tuned-ppd.service 2>/dev/null; then
+    $sudo systemctl enable --now tuned.service tuned-ppd.service
+  fi
+
+  # Parallel makepkg builds
+  if [ -f /etc/makepkg.conf ] && grep -q '^#MAKEFLAGS=' /etc/makepkg.conf; then
+    $sudo sed -i 's/^#MAKEFLAGS=.*/MAKEFLAGS="-j$(nproc)"/' /etc/makepkg.conf
+  fi
 fi
 {{ end -}}

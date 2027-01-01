@@ -30,9 +30,12 @@ packages:
     - brightnessctl
     - pavucontrol
     - ttf-jetbrains-mono-nerd
+    - tuned
+    - tuned-ppd
     - udiskie
     - wl-clipboard
     - wtype
     - xdg-desktop-portal-gtk
     - xdg-desktop-portal-hyprland
+    - zram-generator
   aur_desktop: [gowall, handy-bin, hyprdynamicmonitors-bin, vicinae-bin, wayland-pipewire-idle-inhibit, waypaper]
