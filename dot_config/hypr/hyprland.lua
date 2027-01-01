@@ -1,33 +1,42 @@
--- autostart
+-- autostart (staggered via native hl.timer so ws1 Kitty & Waybar start immediately
+-- without fighting Electron/Firefox/WebKit or racing graphical-session.target;
+-- hypridle & hyprsunset are managed by systemd --user units)
 
 hl.on("hyprland.start", function()
-    local autostart = {
+    local immediate = {
         "waypaper --random",
         "waybar",
-        "nm-applet",
-        "dunst",
-        "udiskie --tray",
-        "hypridle",
-        "hyprsunset",
-        "solaar -w hide",
-        "vicinae server",
-        "handy --start-hidden",
     }
-    for _, cmd in ipairs(autostart) do
+    for _, cmd in ipairs(immediate) do
         hl.exec_cmd(cmd)
     end
+    hl.exec_cmd("kitty", { workspace = "1" })
 
-    hl.exec_cmd("firefox", { workspace = "2 silent" })
-    hl.exec_cmd("t3code",  { workspace = "3 silent" })
-    hl.exec_cmd("kitty",   { workspace = "1" })
+    hl.timer(function()
+        local daemons = {
+            "vicinae server",
+            "nm-applet",
+            "udiskie --tray",
+            "solaar -w hide",
+            "handy --start-hidden",
+        }
+        for _, cmd in ipairs(daemons) do
+            hl.exec_cmd(cmd)
+        end
+    end, { timeout = 1500, type = "oneshot" })
+
+    hl.timer(function()
+        hl.exec_cmd("firefox", { workspace = "2 silent" })
+        hl.exec_cmd("t3code",  { workspace = "3 silent" })
+    end, { timeout = 2500, type = "oneshot" })
 end)
 
 
--- monitors
+-- monitors (apply monitors.conf first to avoid redundant back-to-back eDP modesets)
 
-hl.monitor({ output = "eDP-1", mode = "2880x1800@90.00", position = "0x0", scale = 2.00 })
-
-require("includes/monitors").apply(os.getenv("HOME") .. "/.config/hypr/monitors.conf")
+if require("includes/monitors").apply(os.getenv("HOME") .. "/.config/hypr/monitors.conf") == 0 then
+    hl.monitor({ output = "eDP-1", mode = "2880x1800@90.00", position = "0x0", scale = 2.00 })
+end
 
 
 -- environment variables
@@ -235,16 +244,11 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-    name         = "vicinae-blur",
+    name         = "vicinae",
     match        = { namespace = "vicinae" },
     blur         = true,
     ignore_alpha = 0.5,
-})
-
-hl.layer_rule({
-    name    = "vicinae-no-animation",
-    match   = { namespace = "vicinae" },
-    no_anim = true,
+    no_anim      = true,
 })
 
 -- kitty asks to open maximized
