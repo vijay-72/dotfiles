@@ -2,7 +2,7 @@
 
 hl.on("hyprland.start", function()
     local autostart = {
-        "sh -c 'awww-daemon & until awww query >/dev/null 2>&1; do sleep 0.1; done; waypaper --restore --backend awww'",
+        "waypaper --random",
         "waybar",
         "nm-applet",
         "dunst",
@@ -43,13 +43,13 @@ hl.env("QT_ENABLE_HIGHDPI_SCALING", "1")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 10,
+        gaps_out = { top = 6, right = 10, bottom = 10, left = 10 },
 
-        border_size = 2,
+        border_size = 1,
 
         col = {
-            active_border   = { colors = { "rgba(fe8019ee)", "rgba(282828ee)" }, angle = 45 },
-            inactive_border = "rgba(a89984aa)",
+            active_border   = { colors = { "rgba(d8a657cc)", "rgba(50494599)" }, angle = 45 },
+            inactive_border = "rgba(3c3836aa)",
         },
 
         resize_on_border = false,
@@ -59,17 +59,26 @@ hl.config({
     },
 
     decoration = {
-        rounding = 10,
+        rounding       = 10,
+        rounding_power = 3.0,
+
+        shadow = {
+            enabled        = true,
+            range          = 16,
+            render_power   = 3,
+            color          = "rgba(0d0e0f55)",
+            color_inactive = "rgba(0d0e0f33)",
+        },
 
         blur = {
             enabled        = true,
-            size           = 7,
+            size           = 6,
             passes         = 2,
-            xray           = true,
+            xray           = false,
             ignore_opacity = true,
 
-            noise    = 0.1,
-            contrast = 2.0,
+            noise    = 0.015,
+            contrast = 0.95,
         },
     },
 
@@ -113,29 +122,49 @@ hl.config({
 })
 
 
--- animations
+-- animations (Emil motion craft adapted for 90Hz desktop scale: zero bounce, synced tiling, smooth settle)
 
-hl.curve("md3_decel",     { type = "bezier", points = { { 0.05, 0.7 }, { 0.1,  1    } } })
-hl.curve("fluent_decel",  { type = "bezier", points = { { 0.1,  1   }, { 0,    1    } } })
-hl.curve("easeOutExpo",   { type = "bezier", points = { { 0.16, 1   }, { 0.3,  1    } } })
+hl.curve("smoothOut",  { type = "bezier", points = { { 0.25, 1.0 }, { 0.50, 1.0 } } })
+hl.curve("gentleFade", { type = "bezier", points = { { 0.33, 1.0 }, { 0.68, 1.0 } } })
 
-hl.animation({ leaf = "windows",     enabled = true, speed = 2,   bezier = "md3_decel",    style = "popin 60%" })
-hl.animation({ leaf = "windowsIn",   enabled = true, speed = 4,   bezier = "md3_decel",    style = "popin 60%" })
-hl.animation({ leaf = "windowsOut",  enabled = true, speed = 2.5, bezier = "md3_decel",    style = "popin 60%" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 3,   bezier = "fluent_decel", style = "slide" })
+hl.animation({ leaf = "global",        enabled = true,  speed = 2.6, bezier = "smoothOut" })
 
-hl.animation({ leaf = "fade",       enabled = true, speed = 2.5, bezier = "md3_decel" })
-hl.animation({ leaf = "fadeIn",     enabled = true, speed = 2.5, bezier = "md3_decel" })
-hl.animation({ leaf = "fadeOut",    enabled = true, speed = 2.5, bezier = "md3_decel" })
-hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 2.5, bezier = "md3_decel" })
-hl.animation({ leaf = "fadeShadow", enabled = true, speed = 2.5, bezier = "md3_decel" })
-hl.animation({ leaf = "fadeDim",    enabled = true, speed = 2.5, bezier = "md3_decel" })
+-- windowsIn & windowsMove share the exact same curve + speed, and `slide` brings new
+-- tiled windows in from the screen edge in lockstep with the shrinking neighbor so
+-- master-layout splits keep a clean gap on every frame (zero popin overlap or blur collision).
+hl.animation({ leaf = "windows",       enabled = true,  speed = 2.8, bezier = "smoothOut",  style = "slide" })
+hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 2.8, bezier = "smoothOut",  style = "slide" })
+hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 2.2, bezier = "smoothOut",  style = "slide" })
+hl.animation({ leaf = "windowsMove",   enabled = true,  speed = 2.8, bezier = "smoothOut" })
 
-hl.animation({ leaf = "workspaces",       enabled = true, speed = 3.5, bezier = "easeOutExpo", style = "slide" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3,   bezier = "md3_decel",   style = "slidevert" })
+-- Keep fadeIn/fadeOut off for sliding windows so translucent blurred panels stay
+-- solid frosted glass from frame 1 (fading alpha 0->1 while sliding causes a hollow
+-- wireframe border before blur snaps in).
+hl.animation({ leaf = "fade",          enabled = true,  speed = 2.0, bezier = "gentleFade" })
+hl.animation({ leaf = "fadeIn",        enabled = false })
+hl.animation({ leaf = "fadeOut",       enabled = false })
+hl.animation({ leaf = "fadeSwitch",    enabled = false })
+hl.animation({ leaf = "fadeShadow",    enabled = false })
+hl.animation({ leaf = "fadeDim",       enabled = false })
+hl.animation({ leaf = "fadePopupsIn",  enabled = true,  speed = 1.4, bezier = "smoothOut" })
+hl.animation({ leaf = "fadePopupsOut", enabled = true,  speed = 1.0, bezier = "gentleFade" })
 
-hl.animation({ leaf = "border",      enabled = false })
-hl.animation({ leaf = "borderangle", enabled = false })
+hl.animation({ leaf = "layers",        enabled = true,  speed = 2.2, bezier = "smoothOut",  style = "fade" })
+hl.animation({ leaf = "layersIn",      enabled = true,  speed = 2.2, bezier = "smoothOut",  style = "fade" })
+hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.6, bezier = "smoothOut",  style = "fade" })
+hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 2.2, bezier = "gentleFade" })
+hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.6, bezier = "gentleFade" })
+
+-- workspacesIn & workspacesOut inherit workspaces so incoming/outgoing stay locked in phase
+hl.animation({ leaf = "workspaces",          enabled = true,  speed = 2.6, bezier = "smoothOut",  style = "slidefade 15%" })
+hl.animation({ leaf = "specialWorkspace",    enabled = true,  speed = 2.8, bezier = "smoothOut",  style = "slidefadevert -8%" })
+hl.animation({ leaf = "specialWorkspaceIn",  enabled = true,  speed = 2.8, bezier = "smoothOut",  style = "slidefadevert -8%" })
+hl.animation({ leaf = "specialWorkspaceOut", enabled = true,  speed = 2.0, bezier = "smoothOut",  style = "slidefadevert -8%" })
+
+hl.animation({ leaf = "border",        enabled = false })
+hl.animation({ leaf = "borderangle",   enabled = false })
+hl.animation({ leaf = "monitorAdded",  enabled = false })
+hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 2.4, bezier = "smoothOut" })
 
 
 -- gestures
@@ -188,6 +217,21 @@ hl.window_rule({
     name      = "vesktop-on-ws6",
     match     = { class = "^(vesktop)$" },
     workspace = "6",
+})
+
+hl.layer_rule({
+    name         = "waybar-blur",
+    match        = { namespace = "waybar" },
+    blur         = true,
+    ignore_alpha = 0.4,
+})
+
+hl.layer_rule({
+    name         = "notifications-blur",
+    match        = { namespace = "notifications" },
+    blur         = true,
+    ignore_alpha = 0.4,
+    animation    = "slide right",
 })
 
 hl.layer_rule({

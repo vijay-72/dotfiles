@@ -1,86 +1,182 @@
+/* Gruvbox Material Dark Hard — semantic tokens */
+@define-color bg_obsidian rgba(29, 32, 33, 0.88);
+@define-color bg_tooltip  rgba(29, 32, 33, 0.96);
+@define-color bg_elevated #32302f;
+@define-color bg_hover    rgba(60, 56, 54, 0.72);
+@define-color ring        rgba(212, 190, 152, 0.12);
+
+@define-color fg_primary   #d4be98;
+@define-color fg_secondary #a89984;
+@define-color fg_muted     #665c54;
+
+@define-color accent #d8a657;
+@define-color sage   #a9b665;
+@define-color aqua   #89b482;
+@define-color amber  #e78a4e;
+@define-color red    #ea6962;
+
 * {
   border: none;
-  font-family: JetBrainsMono NF;
-  font-size: 12px;
+  font-family: "JetBrainsMono Nerd Font Propo", "Symbols Nerd Font";
+  font-size: 12.5px;
+  font-weight: 500;
   min-height: 0;
-}
-
-tooltip {
-  background: #282828;
-  border: 0px solid;
-  border-radius: 0px;
 }
 
 window#waybar {
   background: transparent;
-  color: #ebdbb2;
-}
-
-#workspaces button {
-  padding: 0 0.6em;
-  color: #a89984;
-  background: #504945;
-  border-radius: 0px;
-  margin-right: 4px;
-  margin-left: 4px;
-  margin-top: 2px;
-  margin-bottom: 2px;
-}
-
-#workspaces button.active {
-  color: #ebdbb2;
-  background: #665c54;
-}
-
-#workspaces button.urgent {
-  color: #1d2021;
-  background: #fb4934;
-}
-
-#workspaces button:hover {
-  background: #665c54;
-}
-
-#clock,
-#memory,
-#workspaces,
-#custom-tray-icon,
-#temperature,
-#cpu,
-#pulseaudio,
-#battery,
-#tray {
-  color: #d5c4a1;
-  background: #433e3c;
-  padding: 0 0.6em;
-  margin-right: 4px;
-  margin-left: 2px;
-  margin-top: 4px;
-  margin-bottom: 4px;
-  border-radius: 0px;
+  color: @fg_primary;
 }
 
 window#waybar.hidden {
-  opacity: 0.5;
+  opacity: 0.4;
+}
+
+/* Three floating obsidian islands */
+.modules-left,
+.modules-center,
+.modules-right {
+  background-color: @bg_obsidian;
+  border: 1px solid @ring;
+  border-radius: 10px;
+}
+
+.modules-right {
+  padding: 0 5px;
+}
+
+/* Left island — workspaces (nested radius: 10px outer - 3px padding = 7px) */
+#workspaces {
+  padding: 3px 4px;
+  background: transparent;
+}
+
+#workspaces button {
+  padding: 0 10px;
+  margin: 0;
+  border-radius: 7px;
+  color: @fg_secondary;
+  background: transparent;
+}
+
+#workspaces button.empty {
+  color: @fg_muted;
+}
+
+#workspaces button:hover {
+  background-color: @bg_hover;
+  color: @fg_primary;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#workspaces button.active {
+  background-color: @bg_elevated;
+  color: @accent;
+}
+
+#workspaces button.urgent {
+  background-color: @red;
+  color: #1d2021;
+}
+
+#submap {
+  background-color: @accent;
+  color: #1d2021;
+  border-radius: 7px;
+  padding: 0 9px;
+  margin: 3px 4px 3px 0;
+}
+
+/* Center island — pure clock pill */
+#clock {
+  padding: 0 14px;
+  color: @fg_primary;
+  transition: color 120ms ease;
+}
+
+/* Right island — flat telemetry row (no inner boxes, no dividers) */
+#pulseaudio,
+#cpu,
+#memory,
+#temperature,
+#power-profiles-daemon,
+#battery,
+#custom-tray-icon {
+  padding: 0 8px;
+  color: @fg_primary;
+  background: transparent;
+}
+
+#pulseaudio,
+#power-profiles-daemon,
+#custom-tray-icon,
+#battery,
+#temperature {
+  transition: color 120ms ease;
+}
+
+#pulseaudio:hover,
+#power-profiles-daemon:hover,
+#clock:hover,
+#custom-tray-icon:hover {
+  color: @accent;
+}
+
+#pulseaudio.muted {
+  color: @fg_muted;
+}
+
+#power-profiles-daemon.performance {
+  color: @amber;
+}
+
+#power-profiles-daemon.balanced {
+  color: @fg_secondary;
+}
+
+#power-profiles-daemon.power-saver {
+  color: @sage;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @sage;
 }
 
 #battery.warning.discharging {
-  color: #fabd2f;
+  color: @amber;
 }
 
 #battery.critical.discharging,
 #temperature.critical {
-  color: #fb4934;
+  color: @red;
 }
 
-#submap {
-  color: #1d2021;
-  background: #d79921;
-  padding: 0 0.6em;
-  margin-right: 4px;
-  margin-left: 2px;
-  margin-top: 4px;
-  margin-bottom: 4px;
-  font-weight: bold;
-  border-radius: 0px;
+#custom-tray-icon {
+  color: @fg_muted;
+  padding: 0 6px 0 4px;
+}
+
+#tray {
+  padding: 0 6px 0 2px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+tooltip {
+  background-color: @bg_tooltip;
+  border: 1px solid @ring;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: @fg_primary;
+  padding: 4px 8px;
 }

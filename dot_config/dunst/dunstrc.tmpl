@@ -1,54 +1,69 @@
 [global]
-font								= "JetBrains Mono Nerd Font 9"
-notification_limit					= 2
+font                            = Adwaita Sans 10
+notification_limit              = 3
 
-frame_width							= 2
-width								= 400
-height								= (0, 400)
-origin								= top-right
-offset								= (25, 25)
-corner_radius						= 0
+frame_width                     = 1
+width                           = 340
+height                          = (0, 320)
+origin                          = top-right
+offset                          = (10, 12)
+corner_radius                   = 10
 
-min_icon_size						= 24
-icon_path						={{ .chezmoi.homeDir }}/.local/share/icons/dunst
+min_icon_size                   = 24
+max_icon_size                   = 36
+enable_recursive_icon_lookup    = true
+icon_theme                      = "Papirus-Dark, Adwaita"
+icon_path                       = {{ .chezmoi.homeDir }}/.local/share/icons/dunst
+icon_corner_radius              = 6
 
-indicate_hidden						= false
-separator_height					= 2
-padding								= 8
-horizontal_padding					= 8
-text_icon_padding					= 16
-gap_size							= 6
-separator_color						= frame
+indicate_hidden                 = false
+separator_height                = 1
+padding                         = 12
+horizontal_padding              = 14
+text_icon_padding               = 14
+gap_size                        = 8
+separator_color                 = frame
 
-sort								= update
-format								= "<big><b><span foreground='#d79921'>%s</span></b></big>\n%b"
-show_indicators						= false
-timeout								= 5
+progress_bar                    = true
+progress_bar_height             = 6
+progress_bar_frame_width        = 0
+progress_bar_corner_radius      = 3
+progress_bar_min_width          = 160
+progress_bar_max_width          = 300
 
+sort                            = update
+format                          = "<b><span foreground='#d8a657'>%s</span></b>\n<span foreground='#d4be98'>%b</span>"
+show_indicators                 = false
+timeout                         = 5
 
-mouse_left_click = close_current
-mouse_middle_click = do_action, close_current
-mouse_right_click = close_all
+mouse_left_click                = close_current
+mouse_middle_click              = do_action, close_current
+mouse_right_click               = close_all
 
-follow = mouse
+follow                          = mouse
 
-highlight							= "#d79921"
-background							= "#282828" 
-foreground							= "#d5c4a1"
-frame_color							= "#85796f"
+background                      = "#1d2021ee"
+foreground                      = "#d4be98"
+frame_color                     = "#504945"
+highlight                       = "#d8a657"
 
-
-[urgency_critical]
-background = "#3c3836"
-foreground = "#fbf1c7"
-frame_color = "#cc241d"
-highlight = "#fb4934"
-timeout = 0
-
+[urgency_low]
+background                      = "#1d2021ee"
+foreground                      = "#a89984"
+frame_color                     = "#504945"
+highlight                       = "#89b482"
+timeout                         = 4
 
 [urgency_normal]
-background = "#282828"
-foreground = "#d5c4a1"
-frame_color = "#d79921"
-highlight = "#fabd2f"
-timeout = 5
+background                      = "#1d2021ee"
+foreground                      = "#d4be98"
+frame_color                     = "#504945"
+highlight                       = "#d8a657"
+timeout                         = 5
+
+[urgency_critical]
+background                      = "#282221f2"
+foreground                      = "#ebdbb2"
+frame_color                     = "#ea6962"
+highlight                       = "#ea6962"
+timeout                         = 0

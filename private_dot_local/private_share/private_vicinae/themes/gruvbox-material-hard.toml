@@ -1,0 +1,42 @@
+# Gruvbox Material Dark Hard — aligned with desktop obsidian & warm gold tokens
+
+[meta]
+version = 1
+name = "Gruvbox Material Hard"
+description = "Warm obsidian Gruvbox Material Dark Hard palette"
+variant = "dark"
+icon = "icons/gruvbox.png"
+
+[colors.core]
+background = "#1d2021"
+foreground = "#d4be98"
+secondary_background = "#282828"
+border = "#3c3836"
+accent = "#d8a657"
+
+[colors.accents]
+blue = "#7daea3"
+green = "#a9b665"
+magenta = "#d3869b"
+orange = "#e78a4e"
+purple = "#d3869b"
+red = "#ea6962"
+yellow = "#d8a657"
+cyan = "#89b482"
+
+[colors.syntax]
+keyword = "colors.accents.red"
+control_flow = "colors.accents.red"
+function = "colors.accents.green"
+type = "colors.accents.yellow"
+number = "colors.accents.purple"
+constant = "colors.accents.purple"
+attribute = "colors.accents.yellow"
+preprocessor = "colors.accents.orange"
+special = "colors.accents.cyan"
+heading = "colors.accents.yellow"
+emphasis = "colors.accents.orange"
+
+[colors.list.item.selection]
+background = "#32302f"
+secondary_background = "#3c3836"
