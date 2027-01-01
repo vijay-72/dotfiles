@@ -80,17 +80,10 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("waypaper --random"))
 
 -- screenshots
 
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -z -m region --clipboard-only"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m output --clipboard-only"))
-hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd("hyprshot -z -m region --raw | satty -f -"))
-hl.bind(mainMod .. " + CTRL + S", hl.dsp.global("com.t3tools.T3Code:capture-window"))
-
-hl.bind("Print",         hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -z -m region -o ~/Pictures/Screenshots"))
-
--- ocr
-hl.bind(mainMod .. " + SHIFT + O",
-    hl.dsp.exec_cmd("hyprshot -z -m region --raw | tesseract stdin stdout -l eng | wl-copy"))
+hl.bind(mainMod .. " + S",         hl.dsp.exec_cmd("hyprscreenshot --ocr eng -n"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprscreenshot -a --action copy -n"))
+hl.bind(mainMod .. " + CTRL + S",  hl.dsp.global("com.t3tools.T3Code:capture-window"))
+hl.bind("Print",                   hl.dsp.exec_cmd("hyprscreenshot -a --action copy,save -n"))
 
 hl.bind(mainMod .. " + ALT + B", hl.dsp.exec_cmd("hyprpicker -a"))
 
