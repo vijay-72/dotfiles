@@ -1,6 +1,8 @@
 #!/bin/bash
 # {{ include "dot_config/mise/config.toml" | sha256sum }}
+{{- if not (lookPath "pacman") }}
 # {{ include "dot_config/mise/conf.d/cli.toml" | sha256sum }}
+{{- end }}
 set -e
 export PATH="$HOME/.local/bin:$PATH"
 command -v mise >/dev/null || curl -fsSL https://mise.run | sh

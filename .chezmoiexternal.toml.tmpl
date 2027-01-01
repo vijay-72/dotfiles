@@ -1,8 +1,12 @@
 [".config/yazi/flavors/gruvbox-dark.yazi"]
     type = "git-repo"
     url = "https://github.com/bennyyip/gruvbox-dark.yazi.git"
+    refreshPeriod = "168h"
 {{ if not .headless }}
 [".config/mpv"]
     type = "archive"
-    url = "https://github.com/tomasklaen/uosc/releases/download/5.12.0/uosc.zip"
+    url = "https://github.com/tomasklaen/uosc/releases/download/5.13.0/uosc.zip"
+    {{- if eq .chezmoi.os "linux" }}
+    exclude = ["scripts/uosc/bin/ziggy-darwin", "scripts/uosc/bin/ziggy-windows.exe"]
+    {{- end }}
 {{ end }}

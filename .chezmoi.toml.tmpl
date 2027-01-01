@@ -7,3 +7,8 @@
 
 [add]
     secrets = "error"
+{{- if lookPath "delta" }}
+
+[diff]
+    pager = "delta"
+{{- end }}

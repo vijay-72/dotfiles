@@ -6,8 +6,8 @@ packages:
   brew_cask: [kitty, font-jetbrains-mono-nerd-font]
 
   # Arch installs these from pacman instead of mise/conf.d/cli.toml
-  pacman: [zsh, git, tmux, curl, unzip, mise, neovim, fzf, ripgrep, fd, bat, eza, zoxide, atuin, vivid, usage, jq]
-  aur: [sesh-bin, zsh-patina-bin]
+  pacman: [zsh, git, tmux, curl, unzip, mise, neovim, fzf, ripgrep, fd, bat, btop, eza, yazi, zoxide, atuin, vivid, usage, jq]
+  aur: [sesh-bin, zsh-patina-bin, herdr-bin]
   pacman_desktop:
     - kitty
     - keyd
@@ -19,6 +19,7 @@ packages:
     - hyprland
     - hypridle
     - hyprlock
+    - hyprpolkitagent
     - hyprsunset
     - hyprpicker
     - hyprshot
@@ -27,9 +28,10 @@ packages:
     - awww
     - brightnessctl
     - pavucontrol
-    - polkit-kde-agent
     - ttf-jetbrains-mono-nerd
     - udiskie
     - wl-clipboard
+    - wtype
+    - xdg-desktop-portal-gtk
     - xdg-desktop-portal-hyprland
-  aur_desktop: [hyprdynamicmonitors-bin, vicinae-bin, wayland-pipewire-idle-inhibit, waypaper]
+  aur_desktop: [gowall, handy-bin, hyprdynamicmonitors-bin, vicinae-bin, wayland-pipewire-idle-inhibit, waypaper]
