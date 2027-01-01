@@ -17,9 +17,9 @@ hl.on("hyprland.start", function()
         hl.exec_cmd(cmd)
     end
 
-    hl.exec_cmd("firefox",  { workspace = "2 silent" })
-    hl.exec_cmd("obsidian", { workspace = "4 silent" })
-    hl.exec_cmd("kitty",    { workspace = "1" })
+    hl.exec_cmd("firefox", { workspace = "2 silent" })
+    hl.exec_cmd("t3code",  { workspace = "3 silent" })
+    hl.exec_cmd("kitty",   { workspace = "1" })
 end)
 
 
@@ -151,15 +151,17 @@ require("includes/binds")
 -- windows and workspaces
 
 hl.window_rule({
-    name      = "firefox-on-ws2",
-    match     = { class = "^(firefox)$", title = "negative:^(Picture-in-Picture)$" },
-    workspace = "2 silent",
+    name           = "firefox-on-ws2",
+    match          = { class = "^(firefox)$", title = "negative:^(Picture-in-Picture)$" },
+    workspace      = "2 silent",
+    suppress_event = "activate activatefocus",
 })
 
 hl.window_rule({
-    name      = "t3code-on-ws3",
-    match     = { class = "^(com\\.t3tools\\.T3Code)$" },
-    workspace = "3",
+    name           = "t3code-on-ws3",
+    match          = { class = "^(com\\.t3tools\\.T3Code)$" },
+    workspace      = "3 silent",
+    suppress_event = "activate activatefocus",
 })
 
 hl.window_rule({

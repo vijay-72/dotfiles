@@ -11,6 +11,11 @@ export EDITOR="nvim"
 export MANPAGER='nvim +Man!'
 export MANWIDTH=999
 
+export DO_NOT_TRACK=1
+export T3CODE_TELEMETRY_ENABLED=false
+export T3CODE_OTEL_SDK_DISABLED=true
+export OTEL_SDK_DISABLED=true
+
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
 
