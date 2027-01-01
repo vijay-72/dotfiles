@@ -30,6 +30,7 @@ packages:
     - brightnessctl
     - papirus-icon-theme
     - pavucontrol
+    - ttf-jetbrains-mono
     - ttf-jetbrains-mono-nerd
     - tuned
     - tuned-ppd

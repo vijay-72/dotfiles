@@ -108,6 +108,7 @@
   },
 
   "battery": {
+    "interval": 5,
     "states": {
       "warning": 35,
       "critical": 20
