@@ -25,6 +25,7 @@ packages:
     - hyprshot
     - waybar
     - dunst
+    - gnome-keyring
     - awww
     - brightnessctl
     - pavucontrol
