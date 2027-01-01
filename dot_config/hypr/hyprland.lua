@@ -24,7 +24,7 @@ hl.on("hyprland.start", function()
     end, { timeout = 1500, type = "oneshot" })
 
     hl.timer(function()
-        hl.exec_cmd("firefox", { workspace = "2 silent" })
+        hl.exec_cmd("firefox", { workspace = "2 silent", no_initial_focus = true })
         hl.exec_cmd("t3code",  { workspace = "3 silent" })
     end, { timeout = 2500, type = "oneshot" })
 end)
