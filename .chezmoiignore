@@ -11,6 +11,7 @@ system
 {{ if .headless }}
 .config/kitty
 .config/mpv
+.t3
 {{ end }}
 
 # Needs Linux and a screen

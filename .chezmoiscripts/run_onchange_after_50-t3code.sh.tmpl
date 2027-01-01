@@ -1,0 +1,37 @@
+{{- if not .headless -}}
+#!/bin/bash
+set -euo pipefail
+
+command -v jq >/dev/null || exit 0
+
+dir="$HOME/.t3/userdata"
+mkdir -p "$dir"
+chmod 700 "$dir"
+
+merge_json() {
+  local file="$1"
+  local check="$2"
+  local filter="$3"
+  if [[ -s "$file" ]] && jq -e "$check" "$file" >/dev/null 2>&1; then
+    return
+  fi
+
+  local tmp
+  tmp="$(mktemp "$dir/.tmp.XXXXXX")"
+  chmod 600 "$tmp"
+  if [[ -s "$file" ]]; then
+    jq "$filter" "$file" > "$tmp"
+  else
+    jq -n "$filter" > "$tmp"
+  fi
+  mv "$tmp" "$file"
+}
+
+merge_json "$dir/settings.json" \
+  '.defaultTheme == "gruvbox-dark" and .defaultAppearance == "dark"' \
+  '.defaultTheme = "gruvbox-dark" | .defaultAppearance = "dark"'
+
+merge_json "$dir/client-settings.json" \
+  '.fontFamilyCode == "JetBrains Mono" and .fontFamilyTerminal == "JetBrains Mono"' \
+  '.fontFamilyCode = "JetBrains Mono" | .fontFamilyTerminal = "JetBrains Mono"'
+{{- end }}
