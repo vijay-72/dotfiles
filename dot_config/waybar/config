@@ -116,8 +116,8 @@
     "events": {
       "on-discharging-warning": "notify-send -r 9992 -i battery-caution-symbolic 'Low battery' \"$(cat /sys/class/power_supply/BAT0/capacity)% left\"",
       "on-discharging-critical": "notify-send -r 9992 -u critical -i battery-caution-symbolic 'Battery very low' \"$(cat /sys/class/power_supply/BAT0/capacity)% left. Plug in now.\"",
-      "on-charging-100": "notify-send -r 9992 -i battery-full-symbolic 'Battery full'",
-      "on-charging": "notify-send -r 9992 -i battery-good-charging-symbolic 'Charging'",
+      "on-charging-100": "notify-send -r 9992 -i battery-full-symbolic 'Battery full' '100% charged'",
+      "on-charging": "notify-send -r 9992 -i battery-good-charging-symbolic 'Charging' \"$(cat /sys/class/power_supply/BAT0/capacity)% plugged in\"",
       "on-discharging": "notify-send -r 9992 -i battery-good-symbolic 'On battery' \"$(cat /sys/class/power_supply/BAT0/capacity)% left\""
     },
     "format": "<span color='#928374'>{icon}</span> {capacity}%",

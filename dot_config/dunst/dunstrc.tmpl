@@ -66,6 +66,7 @@
     foreground                      = "#d4be98"
     frame_color                     = "#d4be981f"
     highlight                       = "#89b482"
+    default_icon                    = dialog-information-symbolic
     timeout                         = 4
 
 [urgency_normal]
@@ -73,6 +74,7 @@
     foreground                      = "#ebdbb2"
     frame_color                     = "#d4be9826"
     highlight                       = "#d8a657"
+    default_icon                    = dialog-information-symbolic
     timeout                         = 5
 
 [urgency_critical]
@@ -83,6 +85,14 @@
     default_icon                    = dialog-warning
     override_pause_level            = 60
     timeout                         = 0
+
+[no_body]
+    body                            = "^$"
+    format                          = "<b>%s</b>"
+
+[hyprscreenshot]
+    appname                         = "hyprscreenshot"
+    default_icon                    = applets-screenshooter
 
 [osd]
     appname                         = "^(Volume|Backlight|hyprsunset)$"
