@@ -83,6 +83,7 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("waypaper --random"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -z -m region --clipboard-only"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m output --clipboard-only"))
 hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd("hyprshot -z -m region --raw | satty -f -"))
+hl.bind(mainMod .. " + CTRL + S", hl.dsp.global("com.t3tools.T3Code:capture-window"))
 
 hl.bind("Print",         hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -z -m region -o ~/Pictures/Screenshots"))
