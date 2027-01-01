@@ -1,6 +1,4 @@
--- autostart (staggered via native hl.timer so ws1 Kitty & Waybar start immediately
--- without fighting Electron/Firefox/WebKit or racing graphical-session.target;
--- hypridle & hyprsunset are managed by systemd --user units)
+-- autostart (hypridle, hyprsunset and dunst run as systemd user units)
 
 hl.on("hyprland.start", function()
     local immediate = {
@@ -32,7 +30,7 @@ hl.on("hyprland.start", function()
 end)
 
 
--- monitors (apply monitors.conf first to avoid redundant back-to-back eDP modesets)
+-- monitors
 
 if require("includes/monitors").apply(os.getenv("HOME") .. "/.config/hypr/monitors.conf") == 0 then
     hl.monitor({ output = "eDP-1", mode = "2880x1800@90.00", position = "0x0", scale = 2.00 })
@@ -131,24 +129,19 @@ hl.config({
 })
 
 
--- animations (Emil motion craft adapted for 90Hz desktop scale: zero bounce, synced tiling, smooth settle)
+-- animations
 
 hl.curve("smoothOut",  { type = "bezier", points = { { 0.25, 1.0 }, { 0.50, 1.0 } } })
 hl.curve("gentleFade", { type = "bezier", points = { { 0.33, 1.0 }, { 0.68, 1.0 } } })
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 2.6, bezier = "smoothOut" })
 
--- windowsIn & windowsMove share the exact same curve + speed, and `slide` brings new
--- tiled windows in from the screen edge in lockstep with the shrinking neighbor so
--- master-layout splits keep a clean gap on every frame (zero popin overlap or blur collision).
 hl.animation({ leaf = "windows",       enabled = true,  speed = 2.8, bezier = "smoothOut",  style = "slide" })
 hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 2.8, bezier = "smoothOut",  style = "slide" })
 hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 2.2, bezier = "smoothOut",  style = "slide" })
 hl.animation({ leaf = "windowsMove",   enabled = true,  speed = 2.8, bezier = "smoothOut" })
 
--- Keep fadeIn/fadeOut off for sliding windows so translucent blurred panels stay
--- solid frosted glass from frame 1 (fading alpha 0->1 while sliding causes a hollow
--- wireframe border before blur snaps in).
+-- fadeIn/fadeOut off: avoids transparent wireframe before blur on sliding windows
 hl.animation({ leaf = "fade",          enabled = true,  speed = 2.0, bezier = "gentleFade" })
 hl.animation({ leaf = "fadeIn",        enabled = false })
 hl.animation({ leaf = "fadeOut",       enabled = false })
@@ -164,7 +157,6 @@ hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.6, bezier = "s
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 2.2, bezier = "gentleFade" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.6, bezier = "gentleFade" })
 
--- workspacesIn & workspacesOut inherit workspaces so incoming/outgoing stay locked in phase
 hl.animation({ leaf = "workspaces",          enabled = true,  speed = 2.6, bezier = "smoothOut",  style = "slidefade 15%" })
 hl.animation({ leaf = "specialWorkspace",    enabled = true,  speed = 2.8, bezier = "smoothOut",  style = "slidefadevert -8%" })
 hl.animation({ leaf = "specialWorkspaceIn",  enabled = true,  speed = 2.8, bezier = "smoothOut",  style = "slidefadevert -8%" })
