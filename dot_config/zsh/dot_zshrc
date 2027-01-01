@@ -30,31 +30,6 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 #------------------------------------------------------------------------------
-# PLUGIN MANAGEMENT
-#------------------------------------------------------------------------------
-
-# Create plugin directory if it doesn't exist
-[[ -d $ZDOTDIR/plugins ]] || mkdir -p $ZDOTDIR/plugins
-
-if [[ ! -e $ZDOTDIR/plugins/zsh-autosuggestions ]]; then
-  git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions.git $ZDOTDIR/plugins/zsh-autosuggestions
-  zcompile-many $ZDOTDIR/plugins/zsh-autosuggestions/{zsh-autosuggestions.zsh,src/**/*.zsh}
-fi
-
-if [[ ! -e $ZDOTDIR/plugins/powerlevel10k ]]; then
-  git clone --depth=1 https://github.com/romkatv/powerlevel10k.git $ZDOTDIR/plugins/powerlevel10k
-  (( $+commands[make] )) && make -C $ZDOTDIR/plugins/powerlevel10k pkg
-fi
-
-if [[ ! -e $ZDOTDIR/plugins/zsh-completions ]]; then
-  git clone --depth=1 https://github.com/zsh-users/zsh-completions.git $ZDOTDIR/plugins/zsh-completions
-fi
-
-if [[ ! -e $ZDOTDIR/plugins/fzf-tab ]]; then
-  git clone --depth=1 https://github.com/Aloxaf/fzf-tab.git $ZDOTDIR/plugins/fzf-tab
-fi
-
-#------------------------------------------------------------------------------
 # HISTORY CONFIGURATION
 #------------------------------------------------------------------------------
 
@@ -207,10 +182,21 @@ ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 command -v zoxide >/dev/null && eval "$(zoxide init --cmd cd zsh)"
 command -v fzf >/dev/null && source <(fzf --zsh)
 
-# Enabling carapace for every command breaks fzf-tab (Aloxaf/fzf-tab#601)
-if command -v carapace >/dev/null; then
-  _carapace_lazy() { source <(carapace "$service" zsh) }
-  compdef _carapace_lazy pnpm claude lazygit lnav aws
+if (( $+commands[carapace] )); then
+  export CARAPACE_EXCLUDES='ssh,scp,sftp,rsync'
+  _carapace_bin="${commands[carapace]:A}"
+  _carapace_cache="${XDG_CACHE_HOME:-$HOME/.cache}/carapace/init.zsh"
+  _carapace_hdr=""
+  [[ -r "$_carapace_cache" ]] && read -r _carapace_hdr < "$_carapace_cache"
+  if [[ "$_carapace_hdr" != "# $_carapace_bin" || "$_carapace_bin" -nt "$_carapace_cache" || "$ZDOTDIR/.zshrc" -nt "$_carapace_cache" ]]; then
+    mkdir -p "${_carapace_cache:h}"
+    {
+      print -r -- "# $_carapace_bin"
+      carapace _carapace zsh
+    } > "$_carapace_cache"
+  fi
+  source "$_carapace_cache"
+  unset _carapace_bin _carapace_cache _carapace_hdr
 fi
 (( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
 
@@ -230,8 +216,11 @@ fi
 [[ -f "$plugin_dir/fzf-tab/fzf-tab.plugin.zsh" ]] && \
   source "$plugin_dir/fzf-tab/fzf-tab.plugin.zsh"
 
-[[ -f "$plugin_dir/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
+if [[ -f "$plugin_dir/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+  [[ "$plugin_dir/zsh-autosuggestions/zsh-autosuggestions.zsh.zwc" -nt "$plugin_dir/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] || \
+    zcompile-many "$plugin_dir"/zsh-autosuggestions/{zsh-autosuggestions.zsh,src/**/*.zsh}
   source "$plugin_dir/zsh-autosuggestions/zsh-autosuggestions.zsh"
+fi
 
 [[ -f "$plugin_dir/powerlevel10k/powerlevel10k.zsh-theme" ]] && \
   source "$plugin_dir/powerlevel10k/powerlevel10k.zsh-theme"
