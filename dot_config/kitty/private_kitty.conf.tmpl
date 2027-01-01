@@ -6,21 +6,21 @@ include current-theme.conf
 font_size {{ if eq .chezmoi.os "darwin" }}15.0{{ else }}12.0{{ end }}
 enable_audio_bell no
 {{ if ne .chezmoi.os "darwin" -}}
-background_opacity 0.8
+background_opacity 0.88
 dynamic_background_opacity yes
 map ctrl+shift+a>m set_background_opacity +0.05
 map ctrl+shift+a>l set_background_opacity -0.05
 map ctrl+shift+a>1 set_background_opacity 1
 map ctrl+shift+a>d set_background_opacity default
 {{ end -}}
-window_padding_width 4
+window_padding_width 10
 shell_integration no-cursor
 cursor_blink_interval 0
 confirm_os_window_close 0
 
-cursor_trail 10
-cursor_trail_start_threshold 0
-cursor_trail_decay 0.01 0.15
+cursor_trail 3
+cursor_trail_start_threshold 6 2
+cursor_trail_decay 0.08 0.22
 
 map shift+enter send_text all \x1b\r
 map ctrl+shift+e open_url_with_hints
@@ -30,10 +30,11 @@ map ctrl+shift+p>h kitten hints --type hash --program @
 map ctrl+shift+p>i kitten hints --type path --program -
 
 # BEGIN_KITTY_FONTS
-font_family family='JetBrainsMono Nerd Font Mono' style=Regular
-bold_font family='JetBrainsMono Nerd Font Mono' postscript_name=JetBrainsMonoNFM-ExtraBold
-italic_font family='JetBrainsMono Nerd Font Mono' postscript_name=JetBrainsMonoNFM-MediumItalic
-bold_italic_font family='JetBrainsMono Nerd Font Mono' postscript_name=JetBrainsMonoNFM-ExtraBoldItalic
+# Unpatched JetBrains Mono — Kitty renders Nerd Font icons via its built-in symbols
+font_family family='JetBrains Mono'
+bold_font auto
+italic_font auto
+bold_italic_font auto
 # END_KITTY_FONTS
 
 globinclude ../local/kitty*.conf
