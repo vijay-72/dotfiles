@@ -1,0 +1,37 @@
+#:schema https://github.com/joshmedeski/sesh/raw/main/sesh.schema.json
+
+dir_length = 1
+sort_order = ["tmux", "config", "zoxide"]
+
+[default_session]
+preview_command = "eza --all --git --icons --color=always {}"
+
+[picker]
+show_icons = true
+prompt = "⚡ "
+placeholder = "Pick a session..."
+preview = true
+
+[[window]]
+name = "shell"
+
+[[source]]
+name = "worktrees"
+icon = "🌿"
+list_command = "fd -H -d 3 -g .git ~/.t3/worktrees 2>/dev/null | xargs -r -n1 dirname"
+preview_command = "git -C {} status -sb && echo '---' && eza --all --git --icons --color=always {}"
+
+[[session]]
+name = "dotfiles"
+path = "~/.local/share/chezmoi"
+startup_command = "nvim"
+
+[[session]]
+name = "vault"
+path = "~/MyVault"
+startup_command = "nvim"
+
+[[wildcard]]
+pattern = "~/Projects/*"
+startup_command = "nvim"
+windows = ["shell"]

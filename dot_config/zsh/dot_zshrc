@@ -142,27 +142,8 @@ function sesh-sessions() {
   {
     exec </dev/tty
     exec <&1
-    local session
-    session=$(
-      sesh list --icons | fzf \
-        --height=100% --no-border --layout=reverse --ansi --no-sort \
-        --prompt='⚡  ' \
-        --header='^a all  ^t tmux  ^w worktrees  ^g configs  ^x zoxide  ^f find  ^d kill' \
-        --bind='tab:down,btab:up' \
-        --bind='ctrl-a:change-prompt(⚡  )+reload(sesh list --icons)' \
-        --bind='ctrl-t:change-prompt(🪟  )+reload(sesh list -t --icons)' \
-        --bind='ctrl-w:change-prompt(🌿  )+reload(fd -H -d 3 -g .git ~/.t3/worktrees 2>/dev/null | xargs -r -n1 dirname)' \
-        --bind='ctrl-g:change-prompt(⚙️  )+reload(sesh list -c --icons)' \
-        --bind='ctrl-x:change-prompt(📁  )+reload(sesh list -z --icons)' \
-        --bind='ctrl-f:change-prompt(🔎  )+reload(fd -H -d 2 -t d -E .git -E .Trash . ~)' \
-        --bind='ctrl-d:execute(tmux kill-session -t {2..})+change-prompt(⚡  )+reload(sesh list --icons)' \
-        --bind='ctrl-b:abort' \
-        --preview='sesh preview {}' \
-        --preview-window='right:55%'
-    )
+    sesh picker --icons --preview
     zle reset-prompt > /dev/null 2>&1 || true
-    [[ -z "$session" ]] && return
-    sesh connect "$session"
   }
 }
 zle -N sesh-sessions
@@ -239,6 +220,14 @@ fi
 
 # Cleanup
 unfunction zcompile-many
+
+# Emit OSC 133 prompt marks inside tmux for copy-mode `[` / `]` prompt jumping
+if [[ -n "$TMUX" ]]; then
+  _osc133_precmd()  { print -Pn "\e]133;A\e\\"; }
+  _osc133_preexec() { print -Pn "\e]133;C\e\\"; }
+  precmd_functions+=(_osc133_precmd)
+  preexec_functions+=(_osc133_preexec)
+fi
 
 [[ -r ~/.config/local/init.zsh ]] && source ~/.config/local/init.zsh
 
