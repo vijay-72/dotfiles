@@ -1,6 +1,7 @@
 {
   "layer": "bottom",
   "position": "top",
+  "height": 29,
   "reload_style_on_change": true,
 
    "modules-left": [ "hyprland/workspaces", "hyprland/submap" ],
@@ -62,7 +63,7 @@
   },
     "cpu": {
     "interval": 10,
-    "format": "<span foreground='#d79921'>  </span>{}",
+    "format": "<span foreground='#d79921'>  </span>{usage}%",
         "tooltip": false
     },
     "temperature": {
@@ -81,9 +82,9 @@
         "events": {
             "on-discharging-warning": "notify-send -r 9992 -i battery-alert 'Low battery' \"$(cat /sys/class/power_supply/BAT0/capacity)% left\"",
             "on-discharging-critical": "notify-send -r 9992 -u critical -i battery-alert 'Battery very low' \"$(cat /sys/class/power_supply/BAT0/capacity)% left. Plug in now.\"",
-            "on-charging-100": "notify-send -r 9991 -i battery 'Battery full'",
+            "on-charging-100": "notify-send -r 9992 -i battery 'Battery full'",
             "on-charging": "notify-send -r 9992 -i battery-charging 'Charging'",
-            "on-discharging": "notify-send -r 9991 -i battery-discharging 'On battery' \"$(cat /sys/class/power_supply/BAT0/capacity)% left\""
+            "on-discharging": "notify-send -r 9992 -i battery-discharging 'On battery' \"$(cat /sys/class/power_supply/BAT0/capacity)% left\""
         },
         "format": "<span foreground='#d79921'>{icon}  </span>{capacity}%",
         "format-charging": "<span foreground='#d79921'> </span>{capacity}%",

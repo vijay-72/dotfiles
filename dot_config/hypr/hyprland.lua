@@ -2,14 +2,12 @@
 
 hl.on("hyprland.start", function()
     local autostart = {
-        "awww-daemon",
+        "sh -c 'awww-daemon & until awww query >/dev/null 2>&1; do sleep 0.1; done; waypaper --restore --backend awww'",
         "waybar",
         "nm-applet",
         "dunst",
         "udiskie --tray",
-        "/usr/lib/polkit-kde-authentication-agent-1",
         "hypridle",
-        "waypaper --restore --backend awww",
         "hyprsunset",
         "solaar -w hide",
         "vicinae server",
@@ -19,17 +17,16 @@ hl.on("hyprland.start", function()
         hl.exec_cmd(cmd)
     end
 
-    hl.exec_cmd("firefox",                                    { workspace = "2 silent" })
-    hl.exec_cmd("firefox-developer-edition",                  { workspace = "3 silent" })
-    hl.exec_cmd("obsidian --enable-features=UseOzonePlatform", { workspace = "4 silent" })
-    hl.exec_cmd("kitty",                                      { workspace = "1" })
+    hl.exec_cmd("firefox",                   { workspace = "2 silent" })
+    hl.exec_cmd("firefox-developer-edition", { workspace = "3 silent" })
+    hl.exec_cmd("obsidian",                  { workspace = "4 silent" })
+    hl.exec_cmd("kitty",                     { workspace = "1" })
 end)
 
 
 -- monitors
 
-hl.monitor({ output = "eDP-1", mode = "2880x1800@90.00",  position = "-32x0",  scale = 2.00 })
-hl.monitor({ output = "DP-2",  mode = "3840x2160@120.00", position = "1408x0", scale = 1.50 })
+hl.monitor({ output = "eDP-1", mode = "2880x1800@90.00", position = "0x0", scale = 2.00 })
 
 require("includes/monitors").apply(os.getenv("HOME") .. "/.config/hypr/monitors.conf")
 
@@ -37,8 +34,9 @@ require("includes/monitors").apply(os.getenv("HOME") .. "/.config/hypr/monitors.
 -- environment variables
 
 hl.env("XCURSOR_SIZE", "24")
-hl.env("QT_QPA_PLATFORM", "wayland")
-hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
+hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("QT_ENABLE_HIGHDPI_SCALING", "1")
 
 
 -- look and feel
@@ -156,19 +154,19 @@ require("includes/binds")
 hl.window_rule({
     name      = "firefox-on-ws2",
     match     = { class = "^(firefox)$", title = "negative:^(Picture-in-Picture)$" },
-    workspace = "2",
+    workspace = "2 silent",
 })
 
 hl.window_rule({
     name      = "firefox-dev-on-ws3",
     match     = { class = "^(firefox-developer-edition)$", title = "negative:^(Picture-in-Picture)$" },
-    workspace = "3",
+    workspace = "3 silent",
 })
 
 hl.window_rule({
     name      = "obsidian-on-ws4",
     match     = { class = "^(obsidian|md\\.obsidian\\.Obsidian)$" },
-    workspace = "4",
+    workspace = "4 silent",
 })
 
 hl.window_rule({
@@ -189,7 +187,7 @@ hl.layer_rule({
     name         = "vicinae-blur",
     match        = { namespace = "vicinae" },
     blur         = true,
-    ignore_alpha = 0,
+    ignore_alpha = 0.5,
 })
 
 hl.layer_rule({

@@ -25,7 +25,6 @@ monitor_tag = "laptop"
 description = "^Dell Inc. DELL S2725QC"
 match_description_using_regex = true
 monitor_tag = "dell"
-name = "DP-2"
 
 
 [profiles.Monitor-Only]
@@ -42,7 +41,6 @@ monitor_tag = "laptop"
 description = "^Dell Inc. DELL S2725QC"
 match_description_using_regex = true
 monitor_tag = "dell"
-name = "DP-2"
 
 
 [profiles.laptop_only]

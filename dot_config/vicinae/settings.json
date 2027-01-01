@@ -20,6 +20,9 @@
    "theme": {
       "dark": {
          "name": "gruvbox-dark"
+      },
+      "light": {
+         "name": "gruvbox-dark"
       }
    },
    "telemetry": {

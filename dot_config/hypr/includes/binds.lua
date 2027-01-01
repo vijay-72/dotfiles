@@ -7,7 +7,6 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C",      hl.dsp.window.close())
 hl.bind(mainMod .. " + M",      hl.dsp.exit())
 hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P",      hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
 
@@ -84,12 +83,12 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -z -m region --clipboard-on
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m output --clipboard-only"))
 hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd("hyprshot -z -m region --raw | satty -f -"))
 
-hl.bind("Print",         hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"),    { locked = true })
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -z -m region -o ~/Pictures/Screenshots"), { locked = true })
+hl.bind("Print",         hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -z -m region -o ~/Pictures/Screenshots"))
 
 -- ocr
 hl.bind(mainMod .. " + SHIFT + O",
-    hl.dsp.exec_cmd("hyprshot -z -m region --raw > /tmp/screenshot.png && tesseract -l eng /tmp/screenshot.png - | wl-copy && rm /tmp/screenshot.png"))
+    hl.dsp.exec_cmd("hyprshot -z -m region --raw | tesseract stdin stdout -l eng | wl-copy"))
 
 hl.bind(mainMod .. " + ALT + B", hl.dsp.exec_cmd("hyprpicker -a"))
 

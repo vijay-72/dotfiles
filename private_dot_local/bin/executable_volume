@@ -1,44 +1,40 @@
 #!/bin/sh
 
 STEP=5
+MAX_LIMIT=1.5
 
 case $1 in
 up)
-  pactl set-sink-mute @DEFAULT_SINK@ 0
-  pactl set-sink-volume @DEFAULT_SINK@ +${STEP}%
+  wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+  wpctl set-volume -l "$MAX_LIMIT" @DEFAULT_AUDIO_SINK@ "${STEP}%+"
   ;;
 down)
-  pactl set-sink-mute @DEFAULT_SINK@ 0
-  pactl set-sink-volume @DEFAULT_SINK@ -${STEP}%
+  wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+  wpctl set-volume @DEFAULT_AUDIO_SINK@ "${STEP}%-"
   ;;
 mute)
-  pactl set-sink-mute @DEFAULT_SINK@ toggle
+  wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
   ;;
 esac
 
-VOLUME_INFO=$(pactl get-sink-volume @DEFAULT_SINK@ | head -n 1)
-MUTE_STATUS=$(pactl get-sink-mute @DEFAULT_SINK@)
+STATUS=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+VOLUME=$(printf '%s\n' "$STATUS" | awk '{printf "%d", $2 * 100 + 0.5}')
 
-VOLUME=$(echo "$VOLUME_INFO" | grep -Po '\d+(?=%)' | head -n 1)
-
-if echo "$MUTE_STATUS" | grep -q "yes"; then
-  IS_MUTED=1
-else
-  IS_MUTED=0
-fi
-
-if [ "$IS_MUTED" -eq 1 ]; then
-  ICON="mute"
-  TEXT="Volume muted"
-else
-  if [ "$VOLUME" -lt 33 ]; then
-    ICON="low"
-  elif [ "$VOLUME" -lt 75 ]; then
-    ICON="medium"
-  else
-    ICON="high"
-  fi
-  TEXT="Volume: ${VOLUME}%"
-fi
+case "$STATUS" in
+  *MUTED*)
+    ICON="mute"
+    TEXT="Volume muted"
+    ;;
+  *)
+    if [ "$VOLUME" -lt 33 ]; then
+      ICON="low"
+    elif [ "$VOLUME" -lt 75 ]; then
+      ICON="medium"
+    else
+      ICON="high"
+    fi
+    TEXT="Volume: ${VOLUME}%"
+    ;;
+esac
 
 dunstify -a "Volume" -r 9993 -h int:value:"$VOLUME" -i "volume-$ICON" "Volume" "$TEXT" -t 2000
