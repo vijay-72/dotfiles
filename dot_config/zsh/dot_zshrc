@@ -60,6 +60,7 @@ fpath=($ZDOTDIR/plugins/zsh-completions/src $fpath)
 
 # Load aliases
 [[ -f "$HOME/.config/shell/aliasrc" ]] && source "$HOME/.config/shell/aliasrc"
+alias adb='HOME="$XDG_DATA_HOME"/android adb'
 
 # Configure completion styles BEFORE compinit
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'  # Case-insensitive matching
