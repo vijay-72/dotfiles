@@ -28,6 +28,7 @@ packages:
     - gnome-keyring
     - awww
     - brightnessctl
+    - papirus-icon-theme
     - pavucontrol
     - ttf-jetbrains-mono-nerd
     - tuned

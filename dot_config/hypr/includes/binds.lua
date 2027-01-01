@@ -75,6 +75,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightness down"), { repeating
 hl.bind(ctrlShift .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/nightlight-toggle.sh"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("waypaper --random"))
 
 
 -- screenshots
