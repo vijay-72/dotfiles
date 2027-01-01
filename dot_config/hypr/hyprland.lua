@@ -243,6 +243,15 @@ hl.layer_rule({
     no_anim      = true,
 })
 
+-- file picker / save dialogs
+hl.window_rule({
+    name   = "file-picker-dialogs",
+    match  = { class = "^(xdg-desktop-portal-gtk)$" },
+    float  = true,
+    center = true,
+    size   = "65% 65%",
+})
+
 -- kitty asks to open maximized
 hl.window_rule({
     name           = "suppress-maximize-events",
