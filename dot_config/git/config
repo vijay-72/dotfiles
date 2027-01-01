@@ -3,8 +3,16 @@
 	email = raswanthvijai@gmail.com
 [init]
 	defaultBranch = main
+[commit]
+	verbose = true
+[push]
+	autoSetupRemote = true
+[branch]
+	sort = -committerdate
 [pull]
 	rebase = true
+[rebase]
+	autoStash = true
 [rerere]
 	enabled = true
 	autoupdate = true

@@ -1,12 +1,16 @@
 -- Grow the selection to the enclosing scope.
 local function select_scope()
-	local parser = vim.treesitter.get_parser(0, nil, { error = false })
+	local parser = vim.treesitter.get_parser(0)
 	local query = parser and vim.treesitter.query.get(parser:lang(), "locals")
 	if not parser or not query then
 		return
 	end
 
-	local root = parser:parse()[1]:root()
+	local trees = parser:parse()
+	local root = trees and trees[1] and trees[1]:root()
+	if not root then
+		return
+	end
 	local scopes = {}
 	for id, node in query:iter_captures(root, 0) do
 		if query.captures[id] == "local.scope" then
@@ -43,7 +47,7 @@ local function set_textobject_keys(buf)
 	local function map(modes, lhs, action, query, desc)
 		vim.keymap.set(modes, lhs, function()
 			action(query, "textobjects")
-		end, { buffer = buf, silent = true, desc = desc .. " " .. query })
+		end, { buf = buf, silent = true, desc = desc .. " " .. query })
 	end
 
 	-- stylua: ignore start

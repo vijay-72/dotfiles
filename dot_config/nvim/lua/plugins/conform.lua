@@ -16,6 +16,7 @@ return {
 		notify_on_error = true,
 		notify_no_formatters = false,
 		formatters_by_ft = {
+			c = { "clang-format" },
 			cpp = { "clang-format" },
 			javascript = { "prettierd", "prettier", stop_after_first = true },
 			typescript = { "prettierd", "prettier", stop_after_first = true },

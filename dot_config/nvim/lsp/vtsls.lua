@@ -13,7 +13,6 @@ return {
 		on_dir(root)
 	end,
 	settings = {
-		complete_function_calls = true,
 		vtsls = {
 			autoUseWorkspaceTsdk = true,
 			-- Enables the "Move to file" refactor code action.
@@ -41,6 +40,7 @@ return {
 		},
 		javascript = {
 			updateImportsOnFileMove = { enabled = "always" },
+			suggest = { completeFunctionCalls = true },
 			inlayHints = {
 				enumMemberValues = { enabled = true },
 				functionLikeReturnTypes = { enabled = true },

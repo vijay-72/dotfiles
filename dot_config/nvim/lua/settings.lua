@@ -16,8 +16,7 @@ vim.opt.shiftwidth = 2 -- when we use indent (>>) and de-dent(<<) use 4 spaces, 
 
 vim.opt.wrap = false
 vim.opt.scrolloff = 999
-
-vim.opt.termguicolors = true
+vim.opt.scrolloffpad = 1
 
 vim.opt.inccommand = "split"
 
@@ -30,7 +29,6 @@ vim.opt.conceallevel = 1
 
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = vim.fn.stdpath("data") .. "/undo"
 vim.opt.undofile = true
 
 vim.opt.updatetime = 300

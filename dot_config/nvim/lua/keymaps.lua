@@ -39,7 +39,7 @@ vim.keymap.set("n", "<leader>q", function()
 end, { silent = true, desc = "Toggle quickfix list" })
 
 vim.keymap.set("n", "<leader>e", function()
-	vim.diagnostic.open_float({ border = "rounded" })
+	vim.diagnostic.open_float()
 end, { silent = true, desc = "Show diagnostic under cursor" })
 vim.keymap.set("n", "]e", function()
 	vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })

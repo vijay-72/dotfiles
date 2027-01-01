@@ -1,5 +1,5 @@
 . "$HOME/.config/shell/envProfile"
 
 if [ "$(tty)" = "/dev/tty1" ] && command -v start-hyprland >/dev/null; then
-    start-hyprland
+    exec start-hyprland
 fi

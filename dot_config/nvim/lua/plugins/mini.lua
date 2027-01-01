@@ -1,5 +1,5 @@
 return {
-	"echasnovski/mini.nvim",
+	"nvim-mini/mini.nvim",
 	config = function()
 		-- This takes over the built-in `s`; use `cl` for that.
 		require("mini.surround").setup()
@@ -58,12 +58,12 @@ return {
 				{ mode = "x", keys = "<Leader>c", desc = "+code" },
 				{ mode = "n", keys = "<Leader>t", desc = "+toggle" },
 				{ mode = "n", keys = "<Leader>s", desc = "+select (treesitter)" },
+				{ mode = "x", keys = "<Leader>s", desc = "+select (treesitter)" },
 				{ mode = "n", keys = "<Leader>y", desc = "yank to clipboard" },
 			},
 
 			window = {
 				delay = 300,
-				config = { border = "rounded" },
 			},
 		})
 	end,
