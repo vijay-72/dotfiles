@@ -236,11 +236,9 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-    name         = "vicinae",
-    match        = { namespace = "vicinae" },
-    blur         = true,
-    ignore_alpha = 0.5,
-    no_anim      = true,
+    name    = "vicinae",
+    match   = { namespace = "^(vicinae|vicinae-zone)$" },
+    no_anim = true,
 })
 
 -- file picker / save dialogs

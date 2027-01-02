@@ -5,16 +5,18 @@
 
   // Behavior & UX
   "keybinding": "vim",
+  "wrap_navigation": true,
   "close_on_focus_loss": true,
   "pop_to_root_on_close": true,
   "encrypt_sensitive_data": true,
+  "favorites": [],
   "fallbacks": [],
 
   "telemetry": {
     "system_info": false
   },
 
-  // Appearance
+  // Appearance (aligned with Waybar @bg_obsidian 0.88, Hyprland rounding 10 / shadow 16, Dunst Adwaita Sans)
   "font": {
     "rendering": "native",
     "normal": {
@@ -31,16 +33,24 @@
       "icon_theme": "Papirus-Dark"
     }
   },
+  "header": {
+    "height": 54
+  },
+  "footer": {
+    "height": 36
+  },
   "launcher_window": {
     "rounding": 10,
-    "opacity": 0.96,
+    "opacity": 0.88,
     "material": "blur",
+    "dim_background": false,
     "clock": {
       "enabled": false
     },
     "client_side_decorations": {
       "enabled": true,
-      "border_width": 1
+      "border_width": 1,
+      "shadow_size": 16
     },
     "layer_shell": {
       "enabled": true,
@@ -51,12 +61,45 @@
 
   // Providers
   "providers": {
+    // Disable unused/noisy built-in providers
     "files": {
       "enabled": false,
       "preferences": {
         "autoIndexing": false
       }
     },
+    "ai": {
+      "enabled": false
+    },
+    "developer": {
+      "enabled": false
+    },
+    "dictation": {
+      "enabled": false
+    },
+
+    // Hide junk/duplicate .desktop entries from root search
+    "applications": {
+      "entrypoints": {
+        "cmake-gui": { "enabled": false },
+        "gvim": { "enabled": false },
+        "jconsole-java21-openjdk": { "enabled": false },
+        "jshell-java21-openjdk": { "enabled": false },
+        "lstopo": { "enabled": false },
+        "nm-connection-editor": { "enabled": false },
+        "org.neovim.nvim": { "enabled": false },
+        "qvidcap": { "enabled": false },
+        "scrcpy-console": { "enabled": false },
+        "thunar-bulk-rename": { "enabled": false },
+        "thunar-settings": { "enabled": false },
+        "vicinae": { "enabled": false },
+        "vim": { "enabled": false },
+        "xgps": { "enabled": false },
+        "xgpsspeed": { "enabled": false }
+      }
+    },
+
+    // Clipboard
     "clipboard": {
       "preferences": {
         "monitoring": true,
@@ -71,6 +114,22 @@
           "preferences": {
             "defaultAction": "paste"
           }
+        }
+      }
+    },
+
+    // Extension aliases
+    "@Gelei/store.vicinae.bluetooth": {
+      "entrypoints": {
+        "devices": {
+          "alias": "bt"
+        }
+      }
+    },
+    "@skifli/store.vicinae.protonvpn": {
+      "entrypoints": {
+        "connect": {
+          "alias": "vpn"
         }
       }
     }

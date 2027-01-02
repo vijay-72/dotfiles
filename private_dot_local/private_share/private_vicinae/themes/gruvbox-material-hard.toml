@@ -9,11 +9,29 @@ icon = "/usr/share/vicinae/themes/icons/gruvbox.png"
 background = "#1d2021"
 foreground = "#ebdbb2"
 secondary_background = "#282828"
-border = "#504945"
+# Quiet pre-blended hairline (~9% #d4be98 over #1d2021) for internal dividers
+border = "#2e2e2c"
 accent = "#d8a657"
 accent_foreground = "#1d2021"
 
+[colors.main_window]
+# Pre-blended subtle warm ring (~15% #d4be98 over #1d2021; QML applies windowOpacity on top)
+border = "#3a3834"
+# Crisp 1px obsidian outer hairline so edges stay sharp over bright wallpapers/windows
+outer_border = { name = "#0d0e0f", opacity = 0.78 }
+# Matches Hyprland shadow color rgba(0d0e0f55)
+shadow = { name = "#0d0e0f", opacity = 0.45 }
+# Subtle backdrop veil when dim_background is enabled
+dim = { name = "#0d0e0f", opacity = 0.26 }
+
+[colors.main_window.footer]
+background = { name = "#1d2021", opacity = 0.6 }
+
+[colors.shortcut]
+border = "#383733"
+
 [colors.text]
+default = "#ebdbb2"
 muted = "#a89984"
 placeholder = "#928374"
 
@@ -22,6 +40,7 @@ background = "#d8a657"
 foreground = "#1d2021"
 
 [colors.input]
+border = "#383733"
 border_focus = "#d8a657"
 
 [colors.accents]
@@ -47,9 +66,32 @@ special = "colors.accents.cyan"
 heading = "colors.accents.yellow"
 emphasis = "colors.accents.orange"
 
+[colors.list.item.hover]
+background = { name = "#3c3836", opacity = 0.48 }
+foreground = "#ebdbb2"
+secondary_foreground = "#d4be98"
+
 [colors.list.item.selection]
 background = "#3c3836"
-secondary_background = "#504945"
+foreground = "#ebdbb2"
+# Lifted from #504945 -> #45403d and #a89984 -> #d4be98 so selected secondary text clears WCAG AA (6.4:1 / 5.7:1)
+secondary_background = "#45403d"
+secondary_foreground = "#d4be98"
 
 [colors.grid.item]
 background = "#282828"
+
+[colors.grid.item.hover]
+outline = { name = "#d4be98", opacity = 0.18 }
+
+[colors.grid.item.selection]
+outline = "colors.core.accent"
+
+[colors.scrollbars]
+background = { name = "#d4be98", opacity = 0.18 }
+secondary_background = { name = "#d4be98", opacity = 0.30 }
+
+[colors.tooltip]
+background = "#282828"
+foreground = "#ebdbb2"
+border = { name = "#d4be98", opacity = 0.15 }
