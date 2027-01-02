@@ -217,7 +217,9 @@ hl.window_rule({
     workspace = "5",
 })
 
-hl.workspace_rule({ workspace = "6", persistent = true })
+for i = 1, 6 do
+    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+end
 
 hl.window_rule({
     name      = "vesktop-on-ws6",
