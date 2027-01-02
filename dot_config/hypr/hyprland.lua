@@ -241,6 +241,22 @@ hl.layer_rule({
     no_anim = true,
 })
 
+hl.layer_rule({
+    name    = "instant-overlays",
+    match   = { namespace = "^(hyprscreenshot|hyprpicker)$" },
+    no_anim = true,
+})
+
+-- Picture-in-Picture video overlays
+hl.window_rule({
+    name              = "firefox-pip",
+    match             = { class = "^(firefox|firefox-developer-edition)$", title = "^(Picture-in-Picture)$" },
+    float             = true,
+    pin               = true,
+    keep_aspect_ratio = true,
+    size              = "32% 32%",
+})
+
 -- file picker / save dialogs
 hl.window_rule({
     name   = "file-picker-dialogs",
@@ -248,6 +264,23 @@ hl.window_rule({
     float  = true,
     center = true,
     size   = "65% 65%",
+})
+
+-- polkit authentication dialogs
+hl.window_rule({
+    name   = "polkit-auth-dialogs",
+    match  = { class = "^(hyprpolkitagent)$" },
+    float  = true,
+    center = true,
+})
+
+-- floating system utility popups
+hl.window_rule({
+    name   = "utility-popups",
+    match  = { class = "^(blueman-manager|org\\.pulseaudio\\.pavucontrol|nwg-look|nm-connection-editor)$" },
+    float  = true,
+    center = true,
+    size   = "52% 58%",
 })
 
 -- kitty asks to open maximized

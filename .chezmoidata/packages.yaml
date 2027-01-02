@@ -13,7 +13,6 @@ packages:
     - keyd
     - mpv
     - network-manager-applet
-    - satty
     - solaar
     - tesseract-data-eng
     - hyprland
@@ -22,7 +21,6 @@ packages:
     - hyprpolkitagent
     - hyprsunset
     - hyprpicker
-    - hyprshot
     - waybar
     - dunst
     - gnome-keyring
