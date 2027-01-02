@@ -73,13 +73,15 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
 zstyle ':fzf-tab:*' fzf-flags --height=70% # Aloxaf/fzf-tab/issues/493, to force height
 
-# --- Build host list from ~/.ssh/config ---
+# --- Build host list from ~/.ssh/config (+ local overrides) ---
 h=()
-if [[ -r ~/.ssh/config ]]; then
-  h=($h ${(s: :)${${${(@M)${(f)"$(cat ~/.ssh/config)"}:#Host *}#Host }:#*[*?]*}})
-fi
+for ssh_cfg in ~/.ssh/config ~/.config/local/ssh_config; do
+  if [[ -r "$ssh_cfg" ]]; then
+    h=($h ${(s: :)${${${(@M)${(f)"$(cat "$ssh_cfg")"}:#Host *}#Host }:#*[*?]*}})
+  fi
+done
 if [[ $#h -gt 0 ]]; then
-  for cmd in ssh slogin scp sftp rsync; do
+  for cmd in ssh mosh slogin scp sftp rsync; do
     zstyle ":completion:*:$cmd:*" hosts $h
   done
 fi
