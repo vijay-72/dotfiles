@@ -1,0 +1,78 @@
+// Tracked Vicinae configuration (imported by settings.json so GUI edits never wipe comments or cause dotfiles drift).
+// Learn more: https://docs.vicinae.com/config
+{
+  "$schema": "https://vicinae.com/schemas/config.json",
+
+  // Behavior & UX
+  "keybinding": "vim",
+  "close_on_focus_loss": true,
+  "pop_to_root_on_close": true,
+  "encrypt_sensitive_data": true,
+  "fallbacks": [],
+
+  "telemetry": {
+    "system_info": false
+  },
+
+  // Appearance
+  "font": {
+    "rendering": "native",
+    "normal": {
+      "family": "Adwaita Sans"
+    }
+  },
+  "theme": {
+    "light": {
+      "name": "gruvbox-material-hard",
+      "icon_theme": "Papirus-Dark"
+    },
+    "dark": {
+      "name": "gruvbox-material-hard",
+      "icon_theme": "Papirus-Dark"
+    }
+  },
+  "launcher_window": {
+    "rounding": 10,
+    "opacity": 0.96,
+    "material": "blur",
+    "clock": {
+      "enabled": false
+    },
+    "client_side_decorations": {
+      "enabled": true,
+      "border_width": 1
+    },
+    "layer_shell": {
+      "enabled": true,
+      "layer": "top",
+      "keyboard_interactivity": "on_demand"
+    }
+  },
+
+  // Providers
+  "providers": {
+    "files": {
+      "enabled": false,
+      "preferences": {
+        "autoIndexing": false
+      }
+    },
+    "clipboard": {
+      "preferences": {
+        "monitoring": true,
+        "ignorePasswords": true,
+        // 30 days in seconds (ClipboardEviction::OneMonth)
+        "evictionThreshold": "2592000",
+        // Never evict pinned or keyword-tagged selections
+        "preserveTagged": true
+      },
+      "entrypoints": {
+        "history": {
+          "preferences": {
+            "defaultAction": "paste"
+          }
+        }
+      }
+    }
+  }
+}

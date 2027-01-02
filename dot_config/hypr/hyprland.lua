@@ -1,4 +1,4 @@
--- autostart (hypridle, hyprsunset and dunst run as systemd user units)
+-- autostart (hypridle, hyprsunset, dunst and vicinae run as systemd user units)
 
 hl.on("hyprland.start", function()
     local immediate = {
@@ -12,7 +12,6 @@ hl.on("hyprland.start", function()
 
     hl.timer(function()
         local daemons = {
-            "vicinae server",
             "nm-applet",
             "udiskie --tray",
             "solaar -w hide",

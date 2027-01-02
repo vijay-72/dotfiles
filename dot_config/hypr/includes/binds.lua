@@ -87,7 +87,7 @@ hl.bind("Print",                   hl.dsp.exec_cmd("hyprscreenshot -a --action c
 
 hl.bind(mainMod .. " + ALT + B", hl.dsp.exec_cmd("hyprpicker -a"))
 
-hl.bind(mainMod .. " + V",     hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"))
+hl.bind(mainMod .. " + V",     hl.dsp.exec_cmd("vicinae deeplink vicinae://launch/clipboard/history"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 
 -- dictation
