@@ -1,9 +1,11 @@
+@define-color bg_base     #1d2021;
 @define-color bg_obsidian rgba(29, 32, 33, 0.88);
 @define-color bg_tooltip  rgba(29, 32, 33, 0.96);
-@define-color bg_elevated #32302f;
+@define-color bg_elevated rgba(80, 73, 69, 0.65);
 @define-color bg_hover    rgba(60, 56, 54, 0.72);
 @define-color ring        rgba(212, 190, 152, 0.12);
 
+@define-color fg_bright    #ebdbb2;
 @define-color fg_primary   #d4be98;
 @define-color fg_secondary #a89984;
 @define-color fg_subtle    #928374;
@@ -11,7 +13,6 @@
 
 @define-color accent #d8a657;
 @define-color sage   #a9b665;
-@define-color aqua   #89b482;
 @define-color amber  #e78a4e;
 @define-color red    #ea6962;
 
@@ -20,6 +21,7 @@
   font-family: "JetBrainsMono Nerd Font Propo", "Symbols Nerd Font";
   font-size: 12.5px;
   font-weight: 500;
+  font-feature-settings: "tnum";
   min-height: 0;
 }
 
@@ -50,10 +52,11 @@ window#waybar.hidden {
 }
 
 #workspaces button {
-  padding: 0 10px;
-  margin: 0;
+  min-width: 26px;
+  padding: 0 7px;
+  margin: 0 1px;
   border-radius: 6px;
-  color: @fg_secondary;
+  color: @fg_primary;
   background: transparent;
 }
 
@@ -63,7 +66,7 @@ window#waybar.hidden {
 
 #workspaces button:hover {
   background-color: @bg_hover;
-  color: @fg_primary;
+  color: @fg_bright;
   box-shadow: none;
   text-shadow: none;
 }
@@ -71,16 +74,17 @@ window#waybar.hidden {
 #workspaces button.active {
   background-color: @bg_elevated;
   color: @accent;
+  box-shadow: inset 0 0 0 1px rgba(212, 190, 152, 0.14);
 }
 
 #workspaces button.urgent {
   background-color: @red;
-  color: #1d2021;
+  color: @bg_base;
 }
 
 #submap {
   background-color: @accent;
-  color: #1d2021;
+  color: @bg_base;
   border-radius: 6px;
   padding: 0 9px;
   margin: 3px 3px 3px 0;
@@ -88,8 +92,10 @@ window#waybar.hidden {
 
 #clock {
   padding: 0 14px;
-  color: @fg_primary;
-  transition: color 120ms ease;
+  color: @fg_bright;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: color 150ms ease-out;
 }
 
 #pulseaudio,
@@ -99,8 +105,8 @@ window#waybar.hidden {
 #power-profiles-daemon,
 #battery,
 #custom-tray-icon {
-  padding: 0 8px;
-  color: @fg_primary;
+  padding: 0 7px;
+  color: @fg_secondary;
   background: transparent;
 }
 
@@ -109,7 +115,7 @@ window#waybar.hidden {
 #custom-tray-icon,
 #battery,
 #temperature {
-  transition: color 120ms ease;
+  transition: color 150ms ease-out;
 }
 
 #pulseaudio:hover,
@@ -120,15 +126,23 @@ window#waybar.hidden {
 }
 
 #pulseaudio {
-  min-width: 56px;
+  min-width: 50px;
 }
 
 #cpu {
-  min-width: 44px;
+  min-width: 36px;
 }
 
 #memory {
-  min-width: 56px;
+  min-width: 50px;
+}
+
+#temperature {
+  min-width: 38px;
+}
+
+#battery {
+  min-width: 46px;
 }
 
 #pulseaudio.muted {
@@ -147,11 +161,6 @@ window#waybar.hidden {
   color: @sage;
 }
 
-#battery.charging,
-#battery.plugged {
-  color: @sage;
-}
-
 #battery.warning.discharging {
   color: @amber;
 }
@@ -163,7 +172,9 @@ window#waybar.hidden {
 
 #custom-tray-icon {
   color: @fg_subtle;
-  padding: 0 10px 0 8px;
+  border-left: 1px solid rgba(212, 190, 152, 0.10);
+  margin: 5px 0 5px 4px;
+  padding: 0 8px 0 10px;
 }
 
 #tray {

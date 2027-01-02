@@ -7,9 +7,9 @@ icon = "/usr/share/vicinae/themes/icons/gruvbox.png"
 
 [colors.core]
 background = "#1d2021"
-foreground = "#d4be98"
+foreground = "#ebdbb2"
 secondary_background = "#282828"
-border = "#3c3836"
+border = "#504945"
 accent = "#d8a657"
 accent_foreground = "#1d2021"
 
@@ -48,8 +48,8 @@ heading = "colors.accents.yellow"
 emphasis = "colors.accents.orange"
 
 [colors.list.item.selection]
-background = "#32302f"
-secondary_background = "#3c3836"
+background = "#3c3836"
+secondary_background = "#504945"
 
 [colors.grid.item]
 background = "#282828"
