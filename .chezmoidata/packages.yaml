@@ -1,12 +1,12 @@
 packages:
   # mise installs the rest
-  dnf: [zsh, git, tmux, curl, tar, gzip, unzip, xz, findutils]
-  apt: [zsh, git, tmux, curl, tar, gzip, unzip, xz-utils]
-  brew: [tmux, eza]
+  dnf: [zsh, git, tmux, mosh, curl, tar, gzip, unzip, xz, findutils]
+  apt: [zsh, git, tmux, mosh, kitty-terminfo, curl, tar, gzip, unzip, xz-utils]
+  brew: [tmux, mosh, eza]
   brew_cask: [kitty, font-jetbrains-mono-nerd-font]
 
   # Arch installs these from pacman instead of mise/conf.d/cli.toml
-  pacman: [zsh, git, tmux, curl, unzip, mise, neovim, fzf, ripgrep, fd, bat, btop, eza, yazi, zoxide, atuin, vivid, usage, jq]
+  pacman: [zsh, git, tmux, mosh, curl, unzip, mise, neovim, fzf, ripgrep, fd, bat, btop, eza, yazi, zoxide, atuin, vivid, usage, jq]
   aur: [sesh-bin, zsh-patina-bin, herdr-bin]
   pacman_desktop:
     - kitty
