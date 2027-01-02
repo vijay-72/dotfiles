@@ -6,6 +6,7 @@ fzf = "latest"
 jq = "latest"
 neovim = "latest"
 ripgrep = "latest"
+tmux = { version = "latest", os = ["linux"] }
 usage = "latest"
 vivid = "latest"
 zoxide = "latest"
