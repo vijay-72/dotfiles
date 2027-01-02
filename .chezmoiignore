@@ -18,6 +18,7 @@ system
 {{ if or .headless (ne .chezmoi.os "linux") }}
 .config/dunst
 .config/electron-flags.conf
+.config/environment.d
 .config/gowall
 .config/gtk-3.0
 .config/gtk-4.0
